@@ -144,12 +144,14 @@ export const FAQ = [
 ] as const;
 
 export const PARTNERS = [
-  "Hôpitaux",
-  "Cliniques",
-  "Laboratoires",
-  "Pharmacies",
-  "Assurances",
-  "Ministère de la Santé",
-  "Collectivités",
-  "ONG Santé",
+  "Hôpital El Hadji Ibrahima Niass — Kaolack",
+  "Hôpital Mamadou Bathily (ex 10e RIAOM)",
+  "Clinique Cheikh Bethio",
+  "Clinique d'Imagerie IMEHRA",
+  "Laboratoire BIOAHWA — RAIL",
+  "Hôpital Barthymée",
+  "Institut IUP de Thiès",
+  "Clinique Kayor",
+  "Pharmacie Rond-Point Nguinth — Thiès",
 ] as const;
+
