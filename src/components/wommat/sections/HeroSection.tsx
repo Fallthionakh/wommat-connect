@@ -1,6 +1,7 @@
 import { motion } from "motion/react";
 import { ArrowRight, Download, PlayCircle, Shield, Sparkles } from "lucide-react";
 import { Button } from "@/components/ui/button";
+import wommatLogo from "@/assets/wommat-logo-glow.png.asset.json";
 
 export function HeroSection() {
   return (
@@ -15,9 +16,24 @@ export function HeroSection() {
       <div className="container-prose grid items-center gap-12 lg:grid-cols-[1.05fr_1fr]">
         <div>
           <motion.div
+            initial={{ opacity: 0, scale: 0.85, y: -10 }}
+            animate={{ opacity: 1, scale: 1, y: 0 }}
+            transition={{ duration: 0.8, ease: "easeOut" }}
+            className="mb-6"
+          >
+            <motion.img
+              src={wommatLogo.url}
+              alt="WOMMAT"
+              animate={{ y: [0, -6, 0], filter: ["drop-shadow(0 0 18px rgba(37,99,235,0.45))", "drop-shadow(0 0 32px rgba(37,99,235,0.75))", "drop-shadow(0 0 18px rgba(37,99,235,0.45))"] }}
+              transition={{ duration: 4, repeat: Infinity, ease: "easeInOut" }}
+              className="h-20 w-auto sm:h-24 md:h-28"
+            />
+          </motion.div>
+
+          <motion.div
             initial={{ opacity: 0, y: 14 }}
             animate={{ opacity: 1, y: 0 }}
-            transition={{ duration: 0.5 }}
+            transition={{ duration: 0.5, delay: 0.2 }}
             className="inline-flex items-center gap-2 rounded-full border border-brand/20 bg-brand-soft px-3 py-1 text-xs font-semibold text-brand"
           >
             <Sparkles className="h-3.5 w-3.5" />
