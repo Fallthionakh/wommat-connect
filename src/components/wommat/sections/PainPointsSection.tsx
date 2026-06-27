@@ -2,7 +2,7 @@ import { useEffect, useState } from "react";
 import { motion, AnimatePresence } from "motion/react";
 import { Car, Clock3, HelpCircle, CalendarOff, RefreshCw, StoreIcon } from "lucide-react";
 import { SectionHeading } from "../SectionHeading";
-import logoAsset from "@/assets/wommat-logo.png.asset.json";
+import logoAsset from "@/assets/wommat-logo-glow.png.asset.json";
 
 type Palette = {
   /** tailwind gradient classes for the active icon pill */
