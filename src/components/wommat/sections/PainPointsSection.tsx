@@ -113,7 +113,7 @@ export function PainPointsSection() {
   const p = Active.palette;
 
   return (
-    <section id="pourquoi" className="py-20 md:py-28">
+    <section id="pourquoi" className="py-10 md:py-14">
       <div className="container-prose">
         <SectionHeading
           eyebrow="Pourquoi WOMMAT"

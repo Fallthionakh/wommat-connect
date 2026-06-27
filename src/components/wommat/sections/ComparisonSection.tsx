@@ -5,7 +5,7 @@ import { SectionHeading } from "../SectionHeading";
 
 export function ComparisonSection() {
   return (
-    <section className="py-20 md:py-28">
+    <section className="py-10 md:py-14">
       <div className="container-prose">
         <SectionHeading
           eyebrow="Pourquoi choisir WOMMAT"

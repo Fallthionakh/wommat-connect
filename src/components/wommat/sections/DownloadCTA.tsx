@@ -4,7 +4,7 @@ import { Button } from "@/components/ui/button";
 
 export function DownloadCTA() {
   return (
-    <section id="telecharger" className="py-20 md:py-24">
+    <section id="telecharger" className="py-10 md:py-14">
       <div className="container-prose">
         <motion.div
           initial={{ opacity: 0, y: 20 }}

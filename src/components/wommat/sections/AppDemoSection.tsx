@@ -23,7 +23,7 @@ export function AppDemoSection() {
   const Active = SCREENS[i];
 
   return (
-    <section id="demonstration" className="bg-surface py-20 md:py-28">
+    <section id="demonstration" className="bg-surface py-10 md:py-14">
       <div className="container-prose">
         <SectionHeading
           eyebrow="Démonstration"

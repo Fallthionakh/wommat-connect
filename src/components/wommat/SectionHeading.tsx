@@ -19,7 +19,7 @@ export function SectionHeading({
       whileInView={{ opacity: 1, y: 0 }}
       viewport={{ once: true, margin: "-80px" }}
       transition={{ duration: 0.5, ease: "easeOut" }}
-      className={`mb-10 max-w-3xl ${align === "center" ? "mx-auto text-center" : ""}`}
+      className={`mb-6 max-w-3xl ${align === "center" ? "mx-auto text-center" : ""}`}
     >
       {eyebrow && (
         <motion.span

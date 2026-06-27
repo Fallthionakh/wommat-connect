@@ -47,7 +47,7 @@ export function ContactSection() {
   }
 
   return (
-    <section id="contact" className="bg-surface py-20 md:py-28">
+    <section id="contact" className="bg-surface py-10 md:py-14">
       <div className="container-prose">
         <SectionHeading
           eyebrow="Contact"
