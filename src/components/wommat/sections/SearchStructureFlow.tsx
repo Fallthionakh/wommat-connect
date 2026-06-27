@@ -21,26 +21,36 @@ const STEPS = [
     icon: Search,
     title: "Tapez le nom de la structure",
     desc: "Saisissez les premières lettres dans la barre de recherche (ex : Barthimée).",
+    gradient: "from-sky-500 to-blue-600",
+    soft: "bg-sky-50 text-sky-600",
   },
   {
     icon: Building2,
     title: "Sélectionnez la structure",
     desc: "Choisissez la structure de santé correspondante parmi les résultats.",
+    gradient: "from-violet-500 to-indigo-600",
+    soft: "bg-violet-50 text-violet-600",
   },
   {
     icon: ChevronRight,
     title: "Appuyez sur « Accueil »",
     desc: "Ouvrez le canal d'accueil pour démarrer la discussion.",
+    gradient: "from-emerald-500 to-teal-600",
+    soft: "bg-emerald-50 text-emerald-600",
   },
   {
     icon: Send,
     title: "Envoyez votre premier message",
     desc: "Décrivez votre besoin au secrétariat en quelques mots.",
+    gradient: "from-orange-500 to-amber-600",
+    soft: "bg-orange-50 text-orange-600",
   },
   {
     icon: MessageCircle,
     title: "Échangez en direct",
     desc: "Discutez avec la structure de santé choisie, sans déplacement.",
+    gradient: "from-pink-500 to-rose-600",
+    soft: "bg-pink-50 text-pink-600",
   },
 ] as const;
 
@@ -77,18 +87,18 @@ export function SearchStructureFlow() {
                     transition={{ duration: 0.4 }}
                     className="flex h-full flex-col items-center justify-center p-6 text-center"
                   >
-                    {i === 0 && <SearchScreen />}
-                    {i === 1 && <ResultsScreen />}
-                    {i === 2 && <ProfileScreen />}
-                    {i === 3 && <ContactsScreen />}
-                    {i === 4 && <ChatScreen />}
+                    {i === 0 && <SearchScreen gradient={STEPS[0].gradient} />}
+                    {i === 1 && <ResultsScreen gradient={STEPS[1].gradient} />}
+                    {i === 2 && <ProfileScreen gradient={STEPS[2].gradient} />}
+                    {i === 3 && <ContactsScreen gradient={STEPS[3].gradient} />}
+                    {i === 4 && <ChatScreen gradient={STEPS[4].gradient} />}
 
                     <div className="mt-8 flex gap-1.5">
-                      {STEPS.map((_, j) => (
+                      {STEPS.map((s, j) => (
                         <span
                           key={j}
                           className={`h-1.5 rounded-full transition-all ${
-                            j === i ? "w-6 bg-brand" : "w-1.5 bg-border"
+                            j === i ? `w-6 bg-gradient-to-r ${s.gradient}` : "w-1.5 bg-border"
                           }`}
                         />
                       ))}
@@ -112,8 +122,10 @@ export function SearchStructureFlow() {
                 }`}
               >
                 <div
-                  className={`flex h-10 w-10 shrink-0 items-center justify-center rounded-xl ${
-                    j === i ? "bg-brand text-white" : "bg-muted text-brand"
+                  className={`flex h-10 w-10 shrink-0 items-center justify-center rounded-xl shadow-sm transition-all ${
+                    j === i
+                      ? `bg-gradient-to-br ${s.gradient} text-white shadow-md`
+                      : s.soft
                   }`}
                 >
                   <s.icon className="h-5 w-5" />
@@ -133,9 +145,9 @@ export function SearchStructureFlow() {
 
 /* --- Screens (centered card style like AppDemoSection) --- */
 
-function ScreenIcon({ children }: { children: React.ReactNode }) {
+function ScreenIcon({ children, gradient }: { children: React.ReactNode; gradient: string }) {
   return (
-    <div className="flex h-20 w-20 items-center justify-center rounded-3xl bg-gradient-to-br from-brand to-brand-ink text-white shadow-xl shadow-brand/30">
+    <div className={`flex h-20 w-20 items-center justify-center rounded-3xl bg-gradient-to-br ${gradient} text-white shadow-xl`}>
       {children}
     </div>
   );
@@ -156,22 +168,22 @@ function useTyped(target: string, speed = 140) {
   return text;
 }
 
-function SearchScreen() {
+function SearchScreen({ gradient }: { gradient: string }) {
   const typed = useTyped("barth");
   return (
     <>
-      <ScreenIcon>
+      <ScreenIcon gradient={gradient}>
         <Search className="h-10 w-10" />
       </ScreenIcon>
       <h3 className="mt-6 text-lg font-bold text-foreground">Rechercher</h3>
-      <div className="mt-4 flex w-full items-center gap-2 rounded-xl border-2 border-brand bg-card px-3 py-2 shadow-sm">
-        <Search className="h-3.5 w-3.5 text-brand" />
+      <div className="mt-4 flex w-full items-center gap-2 rounded-xl border-2 border-sky-500 bg-card px-3 py-2 shadow-sm">
+        <Search className="h-3.5 w-3.5 text-sky-600" />
         <span className="text-sm font-medium text-foreground">
           {typed}
           <motion.span
             animate={{ opacity: [1, 0, 1] }}
             transition={{ duration: 0.8, repeat: Infinity }}
-            className="ml-0.5 inline-block h-3 w-0.5 bg-brand align-middle"
+            className="ml-0.5 inline-block h-3 w-0.5 bg-sky-600 align-middle"
           />
         </span>
       </div>
@@ -180,10 +192,10 @@ function SearchScreen() {
   );
 }
 
-function ResultsScreen() {
+function ResultsScreen({ gradient }: { gradient: string }) {
   return (
     <>
-      <ScreenIcon>
+      <ScreenIcon gradient={gradient}>
         <Hospital className="h-10 w-10" />
       </ScreenIcon>
       <h3 className="mt-6 text-lg font-bold text-foreground">Hôpital Barthimée</h3>
@@ -192,35 +204,35 @@ function ResultsScreen() {
         initial={{ y: 12, opacity: 0 }}
         animate={{ y: 0, opacity: 1 }}
         transition={{ delay: 0.2 }}
-        className="mt-4 flex w-full items-center gap-3 rounded-xl border-2 border-brand bg-brand-soft p-3 shadow-md"
+        className="mt-4 flex w-full items-center gap-3 rounded-xl border-2 border-violet-500 bg-violet-50 p-3 shadow-md"
       >
-        <div className="flex h-8 w-8 items-center justify-center rounded-lg bg-brand text-white">
+        <div className={`flex h-8 w-8 items-center justify-center rounded-lg bg-gradient-to-br ${gradient} text-white`}>
           <Hospital className="h-4 w-4" />
         </div>
         <span className="text-xs font-bold text-foreground">Sélectionner</span>
-        <ChevronRight className="ml-auto h-4 w-4 text-brand" />
+        <ChevronRight className="ml-auto h-4 w-4 text-violet-600" />
       </motion.div>
     </>
   );
 }
 
-function ProfileScreen() {
+function ProfileScreen({ gradient }: { gradient: string }) {
   return (
     <>
-      <ScreenIcon>
+      <ScreenIcon gradient={gradient}>
         <Building2 className="h-10 w-10" />
       </ScreenIcon>
       <h3 className="mt-6 text-lg font-bold text-foreground">Canaux disponibles</h3>
       <motion.button
         animate={{ scale: [1, 1.04, 1] }}
         transition={{ duration: 1.2, repeat: Infinity }}
-        className="mt-4 flex w-full items-center justify-between rounded-xl border-2 border-brand bg-brand-soft px-3 py-3 shadow-md"
+        className="mt-4 flex w-full items-center justify-between rounded-xl border-2 border-emerald-500 bg-emerald-50 px-3 py-3 shadow-md"
       >
         <span className="flex items-center gap-2">
-          <MessageCircle className="h-4 w-4 text-brand" />
+          <MessageCircle className="h-4 w-4 text-emerald-600" />
           <span className="text-xs font-semibold text-foreground">Accueil</span>
         </span>
-        <ChevronRight className="h-4 w-4 text-brand" />
+        <ChevronRight className="h-4 w-4 text-emerald-600" />
       </motion.button>
       <div className="mt-2 flex w-full items-center justify-between rounded-xl border border-border bg-card px-3 py-3 opacity-60">
         <span className="flex items-center gap-2">
@@ -233,33 +245,33 @@ function ProfileScreen() {
   );
 }
 
-function ContactsScreen() {
+function ContactsScreen({ gradient }: { gradient: string }) {
   return (
     <>
-      <ScreenIcon>
+      <ScreenIcon gradient={gradient}>
         <Send className="h-10 w-10" />
       </ScreenIcon>
       <h3 className="mt-6 text-lg font-bold text-foreground">Accueil</h3>
       <div className="mt-4 w-full space-y-2">
         <div className="flex items-center gap-2 rounded-xl border border-border bg-card p-2.5">
-          <div className="h-7 w-7 rounded-full bg-health/20" />
+          <div className="h-7 w-7 rounded-full bg-amber-200" />
           <span className="text-[11px] font-medium text-foreground">186 — Secrétariat</span>
         </div>
         <motion.div
           animate={{ scale: [1, 1.03, 1] }}
           transition={{ duration: 1.4, repeat: Infinity }}
-          className="flex items-center gap-2 rounded-xl border-2 border-brand bg-brand-soft p-2.5 shadow-md"
+          className="flex items-center gap-2 rounded-xl border-2 border-orange-500 bg-orange-50 p-2.5 shadow-md"
         >
-          <div className="h-7 w-7 rounded-full bg-brand/30" />
+          <div className={`h-7 w-7 rounded-full bg-gradient-to-br ${gradient}`} />
           <span className="text-[11px] font-bold text-foreground">196 — Accueil</span>
-          <Send className="ml-auto h-3.5 w-3.5 text-brand" />
+          <Send className="ml-auto h-3.5 w-3.5 text-orange-600" />
         </motion.div>
       </div>
     </>
   );
 }
 
-function ChatScreen() {
+function ChatScreen({ gradient }: { gradient: string }) {
   const messages = [
     { from: "me", text: "Bonjour, je souhaite un RDV." },
     { from: "them", text: "Bonjour, quelle spécialité ?" },
@@ -267,7 +279,7 @@ function ChatScreen() {
   ];
   return (
     <>
-      <ScreenIcon>
+      <ScreenIcon gradient={gradient}>
         <MessageCircle className="h-10 w-10" />
       </ScreenIcon>
       <h3 className="mt-6 text-lg font-bold text-foreground">Échange en direct</h3>
@@ -283,7 +295,7 @@ function ChatScreen() {
             <div
               className={`max-w-[80%] rounded-2xl px-2.5 py-1.5 text-[10px] ${
                 m.from === "me"
-                  ? "rounded-br-sm bg-brand text-white"
+                  ? `rounded-br-sm bg-gradient-to-br ${gradient} text-white`
                   : "rounded-bl-sm bg-muted text-foreground"
               }`}
             >
