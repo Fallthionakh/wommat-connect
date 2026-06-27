@@ -21,7 +21,7 @@ export function FeaturesGrid() {
   }, []);
 
   return (
-    <section id="fonctionnalites" className="relative overflow-hidden py-12 md:py-16">
+    <section id="fonctionnalites" className="relative overflow-hidden py-9 md:py-12">
       {/* ambient blobs */}
       <div className="pointer-events-none absolute inset-0 -z-10">
         <div className="absolute -top-24 left-1/4 h-72 w-72 rounded-full bg-blue-500/10 blur-3xl" />

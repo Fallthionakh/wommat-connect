@@ -39,7 +39,7 @@ export function SolutionFlowSection() {
   return (
     <section
       id="organisations"
-      className="relative overflow-hidden bg-gradient-to-b from-background via-surface to-background py-10 md:py-14"
+      className="relative overflow-hidden bg-gradient-to-b from-background via-surface to-background py-8 md:py-11"
     >
       {/* ambient */}
       <div className="pointer-events-none absolute inset-0 -z-10">

@@ -19,7 +19,7 @@ export function SectionHeading({
       whileInView={{ opacity: 1, y: 0 }}
       viewport={{ once: true, margin: "-80px" }}
       transition={{ duration: 0.5, ease: "easeOut" }}
-      className={`mb-6 max-w-3xl ${align === "center" ? "mx-auto text-center" : ""}`}
+      className={`mb-4 max-w-3xl ${align === "center" ? "mx-auto text-center" : ""}`}
     >
       {eyebrow && (
         <motion.span
@@ -27,7 +27,7 @@ export function SectionHeading({
           whileInView={{ scale: 1, opacity: 1 }}
           viewport={{ once: true }}
           transition={{ type: "spring", stiffness: 220, damping: 16 }}
-          className={`group relative inline-flex items-center gap-2 overflow-hidden rounded-full bg-gradient-to-r from-brand via-sky-500 to-health px-4 py-1.5 text-sm font-bold uppercase tracking-wider text-white shadow-lg shadow-brand/40 ring-1 ring-white/30 ${align === "center" ? "" : ""}`}
+          className={`group relative inline-flex items-center gap-1.5 overflow-hidden rounded-full bg-gradient-to-r from-brand via-sky-500 to-health px-3 py-1 text-[11px] font-bold uppercase tracking-wider text-white shadow-md shadow-brand/40 ring-1 ring-white/30`}
         >
           <motion.span
             aria-hidden
@@ -41,16 +41,16 @@ export function SectionHeading({
             transition={{ duration: 2.2, repeat: Infinity, ease: "easeInOut" }}
             className="relative"
           >
-            <Sparkles className="h-3.5 w-3.5" />
+            <Sparkles className="h-3 w-3" />
           </motion.span>
           <span className="relative">{eyebrow}</span>
         </motion.span>
       )}
-      <h2 className="mt-3 text-xl font-semibold tracking-tight text-foreground sm:text-2xl md:text-[1.65rem]">
+      <h2 className="mt-2 text-base font-semibold tracking-tight text-foreground sm:text-lg md:text-xl">
         {title}
       </h2>
       {subtitle && (
-        <p className="mt-2 text-sm text-muted-foreground sm:text-base">{subtitle}</p>
+        <p className="mt-1.5 text-xs text-muted-foreground sm:text-sm">{subtitle}</p>
       )}
     </motion.div>
   );

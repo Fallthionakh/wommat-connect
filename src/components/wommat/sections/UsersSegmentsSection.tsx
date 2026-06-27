@@ -5,7 +5,7 @@ import { SectionHeading } from "../SectionHeading";
 
 export function UsersSegmentsSection() {
   return (
-    <section id="utilisateurs" className="py-10 md:py-14">
+    <section id="utilisateurs" className="py-8 md:py-11">
       <div className="container-prose">
         <SectionHeading
           eyebrow="Les utilisateurs"

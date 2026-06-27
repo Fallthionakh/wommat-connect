@@ -28,7 +28,7 @@ function Counter({ to, suffix }: { to: number; suffix: string }) {
 
 export function KeyNumbersSection() {
   return (
-    <section className="relative overflow-hidden bg-gradient-to-br from-brand-ink via-brand to-brand-ink py-14 text-white md:py-16">
+    <section className="relative overflow-hidden bg-gradient-to-br from-brand-ink via-brand to-brand-ink py-10 text-white md:py-12">
       <div aria-hidden className="absolute inset-0 bg-[radial-gradient(circle_at_20%_50%,rgba(255,255,255,0.12),transparent_60%)]" />
       <div className="container-prose relative">
         <div className="mb-8 text-center">

@@ -9,7 +9,7 @@ import {
 
 export function FaqSection() {
   return (
-    <section id="faq" className="py-10 md:py-14">
+    <section id="faq" className="py-8 md:py-11">
       <div className="container-prose max-w-3xl">
         <SectionHeading eyebrow="FAQ" title="Questions fréquentes." />
 
