@@ -28,19 +28,19 @@ function Counter({ to, suffix }: { to: number; suffix: string }) {
 
 export function KeyNumbersSection() {
   return (
-    <section className="relative overflow-hidden bg-gradient-to-br from-brand-ink via-brand to-brand-ink py-20 text-white md:py-24">
+    <section className="relative overflow-hidden bg-gradient-to-br from-brand-ink via-brand to-brand-ink py-14 text-white md:py-16">
       <div aria-hidden className="absolute inset-0 bg-[radial-gradient(circle_at_20%_50%,rgba(255,255,255,0.12),transparent_60%)]" />
       <div className="container-prose relative">
-        <div className="mb-12 text-center">
-          <span className="inline-flex items-center rounded-full border border-white/20 bg-white/10 px-3 py-1 text-xs font-semibold uppercase tracking-wider text-white">
+        <div className="mb-8 text-center">
+          <span className="inline-flex items-center rounded-full border border-white/20 bg-white/10 px-2.5 py-0.5 text-[10px] font-semibold uppercase tracking-wider text-white">
             Chiffres clés
           </span>
-          <h2 className="mt-4 text-3xl font-bold sm:text-4xl md:text-5xl">
+          <h2 className="mt-3 text-xl font-bold sm:text-2xl md:text-3xl">
             L'impact WOMMAT en chiffres.
           </h2>
         </div>
 
-        <div className="grid gap-6 sm:grid-cols-2 lg:grid-cols-3">
+        <div className="grid gap-4 sm:grid-cols-2 lg:grid-cols-3">
           {KEY_NUMBERS.map((n, i) => (
             <motion.div
               key={n.label}
@@ -48,12 +48,12 @@ export function KeyNumbersSection() {
               whileInView={{ opacity: 1, y: 0 }}
               viewport={{ once: true }}
               transition={{ duration: 0.4, delay: i * 0.05 }}
-              className="rounded-2xl border border-white/15 bg-white/5 p-6 backdrop-blur"
+              className="rounded-xl border border-white/15 bg-white/5 p-4 backdrop-blur"
             >
-              <div className="text-4xl font-bold tracking-tight sm:text-5xl">
+              <div className="text-2xl font-bold tracking-tight sm:text-3xl">
                 <Counter to={n.value} suffix={n.suffix} />
               </div>
-              <p className="mt-2 text-sm text-white/75">{n.label}</p>
+              <p className="mt-1 text-xs text-white/75">{n.label}</p>
             </motion.div>
           ))}
         </div>
