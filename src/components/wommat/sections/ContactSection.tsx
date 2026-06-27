@@ -36,11 +36,14 @@ export function ContactSection() {
     }
     setErrors({});
     setSubmitting(true);
+    const subject = `Nouveau message WOMMAT — ${r.data.prenom} ${r.data.nom}`;
+    const body = `Prénom: ${r.data.prenom}\nNom: ${r.data.nom}\nEmail: ${r.data.email}\nTéléphone: ${r.data.telephone}\n\nMessage:\n${r.data.message}`;
+    window.location.href = `mailto:wommatsn@gmail.com?subject=${encodeURIComponent(subject)}&body=${encodeURIComponent(body)}`;
     setTimeout(() => {
       setSubmitting(false);
-      toast.success("Merci ! Notre équipe vous recontacte sous 24h.");
+      toast.success("Votre client mail s'ouvre — envoyez le message pour finaliser.");
       (e.target as HTMLFormElement).reset();
-    }, 700);
+    }, 500);
   }
 
   return (
