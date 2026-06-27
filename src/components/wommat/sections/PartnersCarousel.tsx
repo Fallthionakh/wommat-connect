@@ -53,6 +53,7 @@ export function PartnersCarousel() {
           {items.map((p, i) => {
             const s = STYLES[classify(p)];
             const Icon = s.icon;
+            const logo = LOGOS.find((l) => l.match(p));
             return (
               <div
                 key={`${p}-${i}`}
@@ -63,7 +64,15 @@ export function PartnersCarousel() {
                 >
                   <Icon className="h-6 w-6" strokeWidth={2.2} />
                 </div>
-                <span className="text-sm font-semibold leading-tight text-foreground">{p}</span>
+                <span className="flex-1 text-sm font-semibold leading-tight text-foreground">{p}</span>
+                {logo && (
+                  <img
+                    src={logo.src}
+                    alt={logo.alt}
+                    loading="lazy"
+                    className="h-10 w-10 shrink-0 rounded-lg bg-white object-contain p-1 shadow-sm ring-1 ring-border"
+                  />
+                )}
               </div>
             );
           })}
