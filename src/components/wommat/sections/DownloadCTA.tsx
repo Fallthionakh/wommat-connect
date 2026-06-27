@@ -1,7 +1,7 @@
 import { motion } from "motion/react";
 import { Apple, PlayCircle } from "lucide-react";
 import { Button } from "@/components/ui/button";
-import { APP_STORE_URL, PLAY_STORE_URL, handleDownloadClick } from "@/lib/store-links";
+import { APP_STORE_URL, PLAY_STORE_URL } from "@/lib/store-links";
 
 export function DownloadCTA() {
   return (
