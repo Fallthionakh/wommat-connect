@@ -1,6 +1,6 @@
 import { useEffect, useState } from "react";
 import { motion, AnimatePresence } from "motion/react";
-import { Car, Clock3, HelpCircle, CalendarOff, RefreshCw, StoreIcon, MapPin, Users, FileQuestion, CalendarX2, FlaskConical, Pill } from "lucide-react";
+import { Car, Clock3, HelpCircle, CalendarOff, RefreshCw, StoreIcon } from "lucide-react";
 import { SectionHeading } from "../SectionHeading";
 
 const SCENES = [
