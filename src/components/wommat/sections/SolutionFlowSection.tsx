@@ -1,5 +1,5 @@
 import { motion } from "motion/react";
-import { Link } from "@tanstack/react-router";
+
 import { Activity, Clock, Gauge, BellRing, ArrowRight, TrendingUp, Building2 } from "lucide-react";
 import { SectionHeading } from "../SectionHeading";
 import logoAsset from "@/assets/wommat-logo.png.asset.json";
