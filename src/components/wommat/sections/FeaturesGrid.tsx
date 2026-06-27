@@ -1,9 +1,7 @@
 import { useEffect, useState } from "react";
 import { motion } from "motion/react";
-import { Sparkles } from "lucide-react";
 import { FEATURES } from "@/content/wommat";
 import { SectionHeading } from "../SectionHeading";
-import logoAsset from "@/assets/wommat-logo.png.asset.json";
 
 const GRADIENTS = [
   { pill: "from-blue-500 to-cyan-500", glow: "shadow-blue-500/30", ring: "ring-blue-300/50", orb: "from-blue-500/30 to-cyan-400/0" },
