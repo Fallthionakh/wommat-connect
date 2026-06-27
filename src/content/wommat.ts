@@ -36,7 +36,11 @@ export const NAV_LINKS = [
 
 export const PAIN_POINTS = [
   { icon: Car, title: "Déplacements inutiles", desc: "Trajets répétés pour un simple rendez-vous ou résultat." },
-  { icon: Clock3, title: "Longues files d'attente", desc: "Des heures perdues en salle d'attente sans visibilité." },
+  {
+    icon: Clock3,
+    title: "Longues files d'attente",
+    desc: "Des heures perdues en salle d'attente sans visibilité. Trop de temps devant le guichet et moins face au médecin — pourtant les patients ne se rendent pas dans les structures de santé pour payer.",
+  },
   { icon: HelpCircle, title: "Manque d'informations", desc: "Difficile de savoir où aller, quand, et comment." },
   { icon: CalendarOff, title: "Reports de rendez-vous", desc: "Annulations de dernière minute non communiquées." },
   { icon: RefreshCw, title: "Examens à refaire", desc: "Résultats égarés, examens dupliqués inutilement." },
