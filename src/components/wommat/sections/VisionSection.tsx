@@ -13,7 +13,7 @@ const PILLARS = [
 
 export function VisionSection() {
   return (
-    <section className="relative overflow-hidden bg-surface py-20 md:py-28">
+    <section className="relative overflow-hidden bg-surface py-10 md:py-14">
       {/* Soft animated ambient orbs */}
       <div aria-hidden className="absolute inset-0 -z-10">
         <motion.div
