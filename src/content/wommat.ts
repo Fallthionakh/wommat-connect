@@ -11,7 +11,6 @@ import {
   MapPin,
   MessageCircle,
   LayoutDashboard,
-  MapPin,
   CalendarX,
   TriangleAlert,
   Stethoscope,
