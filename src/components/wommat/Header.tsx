@@ -79,7 +79,7 @@ export function Header() {
                 <a href="#contact" onClick={() => setOpen(false)}>Démo</a>
               </Button>
               <Button asChild className="flex-1">
-                <a href="#telecharger" onClick={() => setOpen(false)}>Télécharger</a>
+                <a href="#telecharger" onClick={(e) => { handleDownloadClick(e); setOpen(false); }}>Télécharger</a>
               </Button>
             </div>
           </nav>
