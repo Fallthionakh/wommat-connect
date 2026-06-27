@@ -46,7 +46,7 @@ export function Header() {
             <a href="#contact">Démo</a>
           </Button>
           <Button asChild size="sm" className="rounded-full">
-            <a href="#telecharger">Télécharger</a>
+            <a href="#telecharger" onClick={(e) => handleDownloadClick(e)}>Télécharger</a>
           </Button>
         </div>
 
