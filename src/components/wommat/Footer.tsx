@@ -17,7 +17,7 @@ export function Footer() {
               { Icon: MessageCircle, href: "#", label: "WhatsApp" },
               { Icon: Facebook, href: "#", label: "Facebook" },
               { Icon: Linkedin, href: "#", label: "LinkedIn" },
-              { Icon: Mail, href: "mailto:contact@wommat.sn", label: "Email" },
+              { Icon: Mail, href: "mailto:wommatsn@gmail.com", label: "Email" },
             ].map(({ Icon, href, label }) => (
               <a
                 key={label}
