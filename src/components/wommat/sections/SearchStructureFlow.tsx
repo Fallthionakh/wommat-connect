@@ -21,26 +21,36 @@ const STEPS = [
     icon: Search,
     title: "Tapez le nom de la structure",
     desc: "Saisissez les premières lettres dans la barre de recherche (ex : Barthimée).",
+    gradient: "from-sky-500 to-blue-600",
+    soft: "bg-sky-50 text-sky-600",
   },
   {
     icon: Building2,
     title: "Sélectionnez la structure",
     desc: "Choisissez la structure de santé correspondante parmi les résultats.",
+    gradient: "from-violet-500 to-indigo-600",
+    soft: "bg-violet-50 text-violet-600",
   },
   {
     icon: ChevronRight,
     title: "Appuyez sur « Accueil »",
     desc: "Ouvrez le canal d'accueil pour démarrer la discussion.",
+    gradient: "from-emerald-500 to-teal-600",
+    soft: "bg-emerald-50 text-emerald-600",
   },
   {
     icon: Send,
     title: "Envoyez votre premier message",
     desc: "Décrivez votre besoin au secrétariat en quelques mots.",
+    gradient: "from-orange-500 to-amber-600",
+    soft: "bg-orange-50 text-orange-600",
   },
   {
     icon: MessageCircle,
     title: "Échangez en direct",
     desc: "Discutez avec la structure de santé choisie, sans déplacement.",
+    gradient: "from-pink-500 to-rose-600",
+    soft: "bg-pink-50 text-pink-600",
   },
 ] as const;
 
