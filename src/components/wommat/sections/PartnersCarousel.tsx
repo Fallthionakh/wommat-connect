@@ -20,7 +20,7 @@ export function PartnersCarousel() {
           {items.map((p, i) => (
             <div
               key={`${p}-${i}`}
-              className="flex h-16 w-44 shrink-0 items-center justify-center rounded-xl border border-border bg-card text-sm font-semibold text-muted-foreground"
+              className="flex h-16 w-64 shrink-0 items-center justify-center rounded-xl border border-border bg-card px-4 text-center text-sm font-semibold text-muted-foreground"
             >
               {p}
             </div>
