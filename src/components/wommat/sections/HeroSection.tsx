@@ -1,6 +1,7 @@
 import { motion } from "motion/react";
 import { ArrowRight, Download, PlayCircle, Shield, Sparkles } from "lucide-react";
 import { Button } from "@/components/ui/button";
+import wommatLogo from "@/assets/wommat-logo-glow.png.asset.json";
 
 export function HeroSection() {
   return (
