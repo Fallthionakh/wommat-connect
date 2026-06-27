@@ -122,8 +122,10 @@ export function SearchStructureFlow() {
                 }`}
               >
                 <div
-                  className={`flex h-10 w-10 shrink-0 items-center justify-center rounded-xl ${
-                    j === i ? "bg-brand text-white" : "bg-muted text-brand"
+                  className={`flex h-10 w-10 shrink-0 items-center justify-center rounded-xl shadow-sm transition-all ${
+                    j === i
+                      ? `bg-gradient-to-br ${s.gradient} text-white shadow-md`
+                      : s.soft
                   }`}
                 >
                   <s.icon className="h-5 w-5" />
