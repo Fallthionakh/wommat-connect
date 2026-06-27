@@ -23,7 +23,7 @@ function LegalPage() {
         <Link to="/" className="text-sm text-brand hover:underline">← Accueil</Link>
         <h1 className="mt-4 text-3xl font-bold text-foreground sm:text-4xl">Mentions légales</h1>
         <div className="prose prose-sm mt-6 max-w-2xl text-muted-foreground">
-          <p>Éditeur : WOMMAT — Dakar, Sénégal.</p>
+          <p>Éditeur : WOMMAT — SOFRACO, villa n°123, Thiès, Sénégal.</p>
           <p>Contact : contact@wommat.sn</p>
           <p>Directeur de la publication : à compléter.</p>
           <p>Hébergement : à compléter.</p>
