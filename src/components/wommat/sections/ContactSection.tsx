@@ -36,11 +36,14 @@ export function ContactSection() {
     }
     setErrors({});
     setSubmitting(true);
+    const subject = `Nouveau message WOMMAT — ${r.data.prenom} ${r.data.nom}`;
+    const body = `Prénom: ${r.data.prenom}\nNom: ${r.data.nom}\nEmail: ${r.data.email}\nTéléphone: ${r.data.telephone}\n\nMessage:\n${r.data.message}`;
+    window.location.href = `mailto:wommatsn@gmail.com?subject=${encodeURIComponent(subject)}&body=${encodeURIComponent(body)}`;
     setTimeout(() => {
       setSubmitting(false);
-      toast.success("Merci ! Notre équipe vous recontacte sous 24h.");
+      toast.success("Votre client mail s'ouvre — envoyez le message pour finaliser.");
       (e.target as HTMLFormElement).reset();
-    }, 700);
+    }, 500);
   }
 
   return (
@@ -84,8 +87,8 @@ export function ContactSection() {
           <div className="space-y-4">
             <div className="surface-card overflow-hidden">
               <iframe
-                title="Localisation WOMMAT"
-                src="https://www.google.com/maps/embed?pb=!1m18!1m12!1m3!1d122951.43!2d-17.5288!3d14.7167!2m3!1f0!2f0!3f0!3m2!1i1024!2i768!4f13.1!3m3!1m2!1s0xec172f5b3c5bb4d%3A0x14e3a4f6e1c4dd4b!2sDakar%2C%20S%C3%A9n%C3%A9gal!5e0!3m2!1sfr!2sfr!4v1700000000000"
+                title="Localisation WOMMAT — Thiès"
+                src="https://www.google.com/maps?q=Thi%C3%A8s%2C%20S%C3%A9n%C3%A9gal&output=embed"
                 width="100%"
                 height="240"
                 loading="lazy"
@@ -97,10 +100,15 @@ export function ContactSection() {
             <div className="surface-card p-6">
               <h3 className="text-base font-semibold text-foreground">Coordonnées</h3>
               <ul className="mt-4 space-y-3 text-sm text-muted-foreground">
-                <li className="flex items-center gap-3"><MapPin className="h-4 w-4 text-brand" /> Dakar, Sénégal</li>
-                <li className="flex items-center gap-3"><Mail className="h-4 w-4 text-brand" /> contact@wommat.sn</li>
-                <li className="flex items-center gap-3"><Phone className="h-4 w-4 text-brand" /> +221 33 000 00 00</li>
+                <li className="flex items-start gap-3"><MapPin className="mt-0.5 h-4 w-4 text-brand" /> SOFRACO, villa n°123, Thiès, Sénégal</li>
+                <li className="flex items-center gap-3"><Mail className="h-4 w-4 text-brand" /> wommatsn@gmail.com</li>
+                <li className="flex items-center gap-3"><Phone className="h-4 w-4 text-brand" /> +221 77 535 14 93</li>
+                <li className="flex items-center gap-3"><Phone className="h-4 w-4 text-brand" /> +221 76 329 20 00</li>
               </ul>
+              <p className="mt-4 rounded-xl bg-brand/5 p-3 text-xs text-foreground">
+                Vous pouvez aussi contacter le support WOMMAT directement depuis l'application en envoyant votre message à{" "}
+                <span className="font-semibold text-brand">wommatsupport</span>.
+              </p>
               <div className="mt-5 flex flex-wrap gap-2">
                 <SocialBtn Icon={MessageCircle} label="WhatsApp" />
                 <SocialBtn Icon={Facebook} label="Facebook" />

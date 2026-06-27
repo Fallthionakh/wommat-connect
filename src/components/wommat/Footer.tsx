@@ -17,7 +17,7 @@ export function Footer() {
               { Icon: MessageCircle, href: "#", label: "WhatsApp" },
               { Icon: Facebook, href: "#", label: "Facebook" },
               { Icon: Linkedin, href: "#", label: "LinkedIn" },
-              { Icon: Mail, href: "mailto:contact@wommat.sn", label: "Email" },
+              { Icon: Mail, href: "mailto:wommatsn@gmail.com", label: "Email" },
             ].map(({ Icon, href, label }) => (
               <a
                 key={label}
@@ -62,7 +62,7 @@ export function Footer() {
       <div className="border-t border-border">
         <div className="container-prose flex flex-col gap-3 py-5 text-xs text-muted-foreground sm:flex-row sm:items-center sm:justify-between">
           <p>© {new Date().getFullYear()} WOMMAT. Tous droits réservés.</p>
-          <p>Dakar, Sénégal — Santé numérique pour tous.</p>
+          <p>SOFRACO, villa n°123, Thiès, Sénégal — Santé numérique pour tous.</p>
         </div>
       </div>
     </footer>

@@ -11,7 +11,6 @@ import {
   MapPin,
   MessageCircle,
   LayoutDashboard,
-  History,
   CalendarX,
   TriangleAlert,
   Stethoscope,
@@ -36,7 +35,11 @@ export const NAV_LINKS = [
 
 export const PAIN_POINTS = [
   { icon: Car, title: "Déplacements inutiles", desc: "Trajets répétés pour un simple rendez-vous ou résultat." },
-  { icon: Clock3, title: "Longues files d'attente", desc: "Des heures perdues en salle d'attente sans visibilité." },
+  {
+    icon: Clock3,
+    title: "Longues files d'attente",
+    desc: "Des heures perdues en salle d'attente sans visibilité. Trop de temps devant le guichet et moins face au médecin — pourtant les patients ne se rendent pas dans les structures de santé pour payer.",
+  },
   { icon: HelpCircle, title: "Manque d'informations", desc: "Difficile de savoir où aller, quand, et comment." },
   { icon: CalendarOff, title: "Reports de rendez-vous", desc: "Annulations de dernière minute non communiquées." },
   { icon: RefreshCw, title: "Examens à refaire", desc: "Résultats égarés, examens dupliqués inutilement." },
@@ -70,7 +73,6 @@ export const FEATURES = [
   { icon: MapPin, title: "Géolocalisation", desc: "Structures de santé autour de vous en un instant." },
   { icon: MessageCircle, title: "Communication patients", desc: "Canal direct structure ↔ patient." },
   { icon: LayoutDashboard, title: "Tableau de bord", desc: "Pilotage complet pour les structures." },
-  { icon: History, title: "Historique médical", desc: "Votre dossier centralisé et accessible." },
   { icon: CalendarX, title: "Gestion annulations", desc: "Reprogrammation fluide en cas d'imprévu." },
   { icon: TriangleAlert, title: "Alertes grèves", desc: "Soyez informé des perturbations en avance." },
   { icon: Stethoscope, title: "Orientation spécialistes", desc: "Trouvez le bon professionnel rapidement." },
