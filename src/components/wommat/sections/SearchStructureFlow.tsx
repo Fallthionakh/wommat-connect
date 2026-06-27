@@ -87,18 +87,18 @@ export function SearchStructureFlow() {
                     transition={{ duration: 0.4 }}
                     className="flex h-full flex-col items-center justify-center p-6 text-center"
                   >
-                    {i === 0 && <SearchScreen />}
-                    {i === 1 && <ResultsScreen />}
-                    {i === 2 && <ProfileScreen />}
-                    {i === 3 && <ContactsScreen />}
-                    {i === 4 && <ChatScreen />}
+                    {i === 0 && <SearchScreen gradient={STEPS[0].gradient} />}
+                    {i === 1 && <ResultsScreen gradient={STEPS[1].gradient} />}
+                    {i === 2 && <ProfileScreen gradient={STEPS[2].gradient} />}
+                    {i === 3 && <ContactsScreen gradient={STEPS[3].gradient} />}
+                    {i === 4 && <ChatScreen gradient={STEPS[4].gradient} />}
 
                     <div className="mt-8 flex gap-1.5">
-                      {STEPS.map((_, j) => (
+                      {STEPS.map((s, j) => (
                         <span
                           key={j}
                           className={`h-1.5 rounded-full transition-all ${
-                            j === i ? "w-6 bg-brand" : "w-1.5 bg-border"
+                            j === i ? `w-6 bg-gradient-to-r ${s.gradient}` : "w-1.5 bg-border"
                           }`}
                         />
                       ))}
