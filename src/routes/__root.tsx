@@ -85,6 +85,12 @@ export const Route = createRootRouteWithContext<{ queryClient: QueryClient }>()(
       { property: "og:site_name", content: "WOMMAT" },
       { property: "og:type", content: "website" },
       { name: "twitter:card", content: "summary_large_image" },
+      { property: "og:title", content: "WOMMAT — Santé connectée" },
+      { name: "twitter:title", content: "WOMMAT — Santé connectée" },
+      { property: "og:description", content: "WOMMAT, la santé connectée au Sénégal." },
+      { name: "twitter:description", content: "WOMMAT, la santé connectée au Sénégal." },
+      { property: "og:image", content: "https://storage.googleapis.com/gpt-engineer-file-uploads/NFmdJ4yvsZS3MY7bw4bQ3JoYUmQ2/social-images/social-1782553985255-lo_go_emission.webp" },
+      { name: "twitter:image", content: "https://storage.googleapis.com/gpt-engineer-file-uploads/NFmdJ4yvsZS3MY7bw4bQ3JoYUmQ2/social-images/social-1782553985255-lo_go_emission.webp" },
     ],
     links: [
       { rel: "stylesheet", href: appCss },
