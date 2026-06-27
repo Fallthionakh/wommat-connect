@@ -1,6 +1,7 @@
 import { Link } from "@tanstack/react-router";
 import { Facebook, Linkedin, Mail, MessageCircle } from "lucide-react";
 import { Logo } from "./Logo";
+import { APP_STORE_URL, PLAY_STORE_URL } from "@/lib/store-links";
 
 export function Footer() {
   return (
