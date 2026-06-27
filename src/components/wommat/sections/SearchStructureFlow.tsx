@@ -65,7 +65,7 @@ export function SearchStructureFlow() {
   }, []);
 
   return (
-    <section id="comment" className="bg-surface py-10 md:py-14">
+    <section id="comment" className="bg-surface py-8 md:py-11">
       <div className="container-prose">
         <SectionHeading
           eyebrow="Communication patient ↔ structure"
