@@ -1,51 +1,37 @@
 ## Objectif
-Remplacer la section « 10 étapes simples pour reprendre le contrôle de votre santé » (`HowItWorksTimeline`) par une animation illustrative montrant comment rechercher une structure de santé et engager une conversation via WOMMAT, avec le nouveau titre :
+Aligner le design de la section « Communiquez avec votre structure de santé en toute simplicité » (`SearchStructureFlow`) sur celui de « Découvrez WOMMAT en action » (`AppDemoSection`) pour une cohérence visuelle parfaite.
 
-**« Communiquez avec votre structure de santé en toute simplicité »**
+## Changements dans `src/components/wommat/sections/SearchStructureFlow.tsx`
 
-## Nouvelle section : `SearchStructureFlow`
+### 1. Structure du mockup téléphone
+Adopter exactement la même structure que `AppDemoSection` :
+- Container `relative mx-auto w-full max-w-xs`
+- Téléphone `aspect-[9/19] rounded-[2.5rem]` avec gradient `from-brand-ink to-brand`, padding `p-2.5`, shadow `shadow-2xl shadow-brand/30`
+- Écran intérieur `rounded-[2rem] bg-background` **sans status bar** (suppression de la barre 9:41/WOMMAT)
+- Contenu centré (`flex h-full flex-col items-center justify-center p-6 text-center`) au lieu de positionnement absolu
+- Indicateurs de progression intégrés au contenu de l'écran (pas en absolute bottom)
+- Animation d'entrée/sortie : `y: 20 → 0 → -20` (au lieu de translation horizontale)
 
-Inspirée de la maquette fournie, mais redessinée en style épuré WOMMAT (pas de copie de l'infographie brute).
+### 2. Grille principale
+Passer de `lg:grid-cols-[auto_1fr]` à `lg:grid-cols-2` avec `gap-12` pour le même équilibre visuel.
 
-### Contenu — 5 étapes animées
-1. **Tapez le nom de la structure** dans la barre de recherche (ex : *Barthimée*).
-2. **Sélectionnez la structure** correspondante dans les résultats.
-3. **Appuyez sur « Accueil »** pour démarrer la discussion.
-4. **Envoyez votre premier message** au secrétariat.
-5. **Échangez** en direct avec la structure de santé choisie.
+### 3. Liste des étapes (côté droit)
+Aligner sur le style des boutons de `AppDemoSection` :
+- Boutons `flex w-full items-center gap-4 rounded-2xl border p-4 text-left`
+- Pastille icône `h-10 w-10 rounded-xl` (icône Lucide au lieu du numéro)
+- Titre `text-sm font-semibold` + description `text-xs text-muted-foreground`
+- État actif : `border-brand bg-brand-soft shadow-md shadow-brand/10`
+- Suppression de la rangée icône+titre dédoublée
 
-### Mise en page
-- Layout 2 colonnes (desktop) : à gauche un **mockup téléphone animé** qui rejoue les 5 écrans en boucle (auto-advance toutes les ~2.8s, comme `AppDemoSection`) ; à droite la **liste des 5 étapes** cliquables avec icône + numéro + titre + description.
-- Mobile : mockup au-dessus, étapes en dessous.
-- Étape active = surlignée en `brand-soft`, barre de progression entre les puces.
+### 4. Mini-écrans (5 sous-composants)
+Conserver le contenu narratif (recherche tapée « barth », résultat Barthimée, profil/Accueil, contacts 186/196, chat) mais :
+- Adapter la mise en page pour fonctionner dans un layout centré comme `AppDemoSection` (suppression du `absolute inset-x-0 top-9 bottom-0 px-4`)
+- Préserver les micro-animations existantes (typing, pulse, doigt 👆, bulles séquentielles)
 
-### Écrans du mockup (Framer Motion `AnimatePresence`)
-1. **Recherche** : barre de recherche avec curseur qui tape « barth » lettre par lettre, grille de spécialités floutée derrière.
-2. **Résultats** : carte « Hôpital Barthimée » qui apparaît, halo + tap animé du doigt (emoji ou petit SVG).
-3. **Profil structure** : en-tête « Accueil », bouton « Accueil > » qui pulse.
-4. **Liste contacts** : « 186-SECRÉTAIRE-Accueil », « 196-Accueil » avec tap sur le second.
-5. **Chat** : bulles de conversation qui apparaissent l'une après l'autre + champ « Votre requête… ».
-
-Tous les écrans sont construits en JSX/Tailwind (pas d'images bitmap), avec la même charpente de téléphone que `AppDemoSection` (cadre arrondi `rounded-[2.5rem]`, gradient brand).
-
-### Titre de section
-```
-Eyebrow : « Communication patient ↔ structure »
-Titre   : « Communiquez avec votre structure de santé en toute simplicité. »
-Sous-titre : « En quelques secondes, trouvez votre structure, ouvrez la discussion et échangez directement avec le bon interlocuteur. »
-```
+### 5. Section wrapper
+Conserver : `id="comment"`, `bg-surface py-20 md:py-28`, `container-prose`, `SectionHeading` avec eyebrow/titre/sous-titre actuels.
 
 ## Fichiers modifiés
+- `src/components/wommat/sections/SearchStructureFlow.tsx` — refonte visuelle uniquement, contenu inchangé.
 
-1. **`src/components/wommat/sections/SearchStructureFlow.tsx`** *(nouveau)* — composant complet avec mockup téléphone animé + liste d'étapes.
-2. **`src/routes/index.tsx`** — remplacer l'import `HowItWorksTimeline` par `SearchStructureFlow` dans la composition de la page.
-3. **`src/components/wommat/sections/HowItWorksTimeline.tsx`** — supprimé (`rm`).
-4. **`src/content/wommat.ts`** — retirer `PATIENT_JOURNEY` (devenu inutile).
-5. **`src/components/wommat/Header.tsx`** / `NAV_LINKS` — l'ancre `#comment` reste, pointant vers la nouvelle section (id conservé).
-
-## Détails techniques
-- Réutiliser `motion/react` (déjà installé), `lucide-react` (Search, MessageSquare, ChevronRight, Send, Building2).
-- Animation tape-clavier via `interval` + slicing de chaîne.
-- Auto-advance entre étapes + clic manuel possible (même UX que `AppDemoSection`).
-- Tokens design existants : `brand`, `brand-soft`, `surface-card`, `health`.
-- Aucune dépendance ajoutée.
+Aucun autre fichier touché. Aucune dépendance ajoutée.
