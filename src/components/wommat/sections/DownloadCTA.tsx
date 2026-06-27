@@ -25,10 +25,10 @@ export function DownloadCTA() {
               </p>
               <div className="mt-6 flex flex-wrap gap-3">
                 <Button asChild size="lg" variant="secondary" className="h-12 rounded-full px-6 text-sm text-foreground">
-                  <a href="#"><PlayCircle className="mr-2 h-4 w-4" /> Google Play</a>
+                  <a href={PLAY_STORE_URL} target="_blank" rel="noopener noreferrer"><PlayCircle className="mr-2 h-4 w-4" /> Google Play</a>
                 </Button>
                 <Button asChild size="lg" variant="secondary" className="h-12 rounded-full px-6 text-sm text-foreground">
-                  <a href="#"><Apple className="mr-2 h-4 w-4" /> App Store</a>
+                  <a href={APP_STORE_URL} target="_blank" rel="noopener noreferrer"><Apple className="mr-2 h-4 w-4" /> App Store</a>
                 </Button>
               </div>
             </div>
