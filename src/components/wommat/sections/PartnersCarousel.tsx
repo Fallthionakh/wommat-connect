@@ -1,6 +1,15 @@
 import { Hospital, Stethoscope, ScanLine, FlaskConical, GraduationCap, Pill, Building2 } from "lucide-react";
 import { PARTNERS } from "@/content/wommat";
 import { SectionHeading } from "../SectionHeading";
+import barthymeeLogo from "@/assets/partners/barthymee.jpeg.asset.json";
+import bioahwaLogo from "@/assets/partners/bioahwa.png.asset.json";
+import iupLogo from "@/assets/partners/iup-sante.png.asset.json";
+
+const LOGOS: { match: (n: string) => boolean; src: string; alt: string }[] = [
+  { match: (n) => n.toLowerCase().includes("barthym"), src: barthymeeLogo.url, alt: "Hôpital Barthymée" },
+  { match: (n) => n.toLowerCase().includes("bioahwa"), src: bioahwaLogo.url, alt: "BIO AHWA du Rail" },
+  { match: (n) => n.toLowerCase().includes("iup"), src: iupLogo.url, alt: "IUP Santé" },
+];
 
 type Kind = "hopital" | "clinique" | "imagerie" | "labo" | "institut" | "pharmacie" | "autre";
 
@@ -44,6 +53,7 @@ export function PartnersCarousel() {
           {items.map((p, i) => {
             const s = STYLES[classify(p)];
             const Icon = s.icon;
+            const logo = LOGOS.find((l) => l.match(p));
             return (
               <div
                 key={`${p}-${i}`}
@@ -54,7 +64,15 @@ export function PartnersCarousel() {
                 >
                   <Icon className="h-6 w-6" strokeWidth={2.2} />
                 </div>
-                <span className="text-sm font-semibold leading-tight text-foreground">{p}</span>
+                <span className="flex-1 text-sm font-semibold leading-tight text-foreground">{p}</span>
+                {logo && (
+                  <img
+                    src={logo.src}
+                    alt={logo.alt}
+                    loading="lazy"
+                    className="h-10 w-10 shrink-0 rounded-lg bg-white object-contain p-1 shadow-sm ring-1 ring-border"
+                  />
+                )}
               </div>
             );
           })}
