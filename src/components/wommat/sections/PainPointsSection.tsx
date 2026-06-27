@@ -125,22 +125,12 @@ export function PainPointsSection() {
           {/* Animated illustration stage */}
           <div className="relative">
             <div className="relative aspect-square w-full overflow-hidden rounded-3xl border border-border bg-gradient-to-br from-surface via-background to-muted/40 shadow-xl">
-              {/* soft grid bg */}
-              <div
-                className="absolute inset-0 opacity-[0.05]"
-                style={{
-                  backgroundImage:
-                    "linear-gradient(currentColor 1px, transparent 1px), linear-gradient(90deg, currentColor 1px, transparent 1px)",
-                  backgroundSize: "28px 28px",
-                }}
-              />
-
               {/* neutral WOMMAT logo watermark, corner */}
               <img
                 src={logoAsset.url}
                 alt=""
                 aria-hidden="true"
-                className="pointer-events-none absolute right-4 top-4 h-7 w-auto opacity-25 mix-blend-luminosity grayscale"
+                className="pointer-events-none absolute right-4 top-4 h-8 w-auto opacity-70"
               />
 
               <AnimatePresence mode="wait">
