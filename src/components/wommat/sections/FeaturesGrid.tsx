@@ -1,9 +1,7 @@
 import { useEffect, useState } from "react";
 import { motion } from "motion/react";
-import { Sparkles } from "lucide-react";
 import { FEATURES } from "@/content/wommat";
 import { SectionHeading } from "../SectionHeading";
-import logoAsset from "@/assets/wommat-logo.png.asset.json";
 
 const GRADIENTS = [
   { pill: "from-blue-500 to-cyan-500", glow: "shadow-blue-500/30", ring: "ring-blue-300/50", orb: "from-blue-500/30 to-cyan-400/0" },
@@ -23,7 +21,7 @@ export function FeaturesGrid() {
   }, []);
 
   return (
-    <section id="fonctionnalites" className="relative overflow-hidden py-20 md:py-28">
+    <section id="fonctionnalites" className="relative overflow-hidden py-12 md:py-16">
       {/* ambient blobs */}
       <div className="pointer-events-none absolute inset-0 -z-10">
         <div className="absolute -top-24 left-1/4 h-72 w-72 rounded-full bg-blue-500/10 blur-3xl" />
@@ -38,63 +36,42 @@ export function FeaturesGrid() {
           subtitle="15 fonctionnalités pensées pour patients, structures, pharmacies et professionnels."
         />
 
-        {/* floating badge */}
-        <motion.div
-          initial={{ opacity: 0, y: 10 }}
-          whileInView={{ opacity: 1, y: 0 }}
-          viewport={{ once: true }}
-          className="mx-auto mb-10 flex w-fit items-center gap-2 rounded-full border border-border bg-card/80 px-4 py-1.5 text-xs font-semibold text-muted-foreground backdrop-blur"
-        >
-          <img src={logoAsset.url} alt="" aria-hidden="true" className="h-4 w-auto grayscale" />
-          <Sparkles className="h-3.5 w-3.5 text-amber-500" />
-          <span>Une seule app. Tout le parcours de soins.</span>
-        </motion.div>
-
-        <div className="grid gap-4 sm:grid-cols-2 lg:grid-cols-3 xl:grid-cols-4">
+        <div className="grid gap-2.5 grid-cols-2 sm:grid-cols-3 md:grid-cols-4 lg:grid-cols-5">
           {FEATURES.map((f, i) => {
             const g = GRADIENTS[i % GRADIENTS.length];
             const isSpot = i === spot;
             return (
               <motion.div
                 key={f.title}
-                initial={{ opacity: 0, y: 20, scale: 0.96 }}
+                initial={{ opacity: 0, y: 12, scale: 0.96 }}
                 whileInView={{ opacity: 1, y: 0, scale: 1 }}
-                viewport={{ once: true, margin: "-50px" }}
-                transition={{ duration: 0.4, delay: (i % 4) * 0.06, type: "spring", stiffness: 180, damping: 20 }}
-                whileHover={{ y: -6 }}
-                className={`group surface-card relative overflow-hidden p-5 transition-all duration-500 ${
-                  isSpot ? `ring-2 ${g.ring} shadow-xl ${g.glow}` : "hover:shadow-lg"
+                viewport={{ once: true, margin: "-30px" }}
+                transition={{ duration: 0.35, delay: (i % 5) * 0.04, type: "spring", stiffness: 200, damping: 22 }}
+                whileHover={{ y: -3 }}
+                className={`group surface-card relative overflow-hidden p-2.5 transition-all duration-500 ${
+                  isSpot ? `ring-2 ${g.ring} shadow-md ${g.glow}` : "hover:shadow-md"
                 }`}
               >
-                {/* animated radial orb */}
                 <motion.div
                   aria-hidden="true"
-                  className={`pointer-events-none absolute -right-12 -top-12 h-32 w-32 rounded-full bg-gradient-to-br ${g.orb} blur-2xl`}
-                  animate={isSpot ? { scale: [1, 1.4, 1], opacity: [0.6, 1, 0.6] } : { scale: 1, opacity: 0.3 }}
+                  className={`pointer-events-none absolute -right-6 -top-6 h-16 w-16 rounded-full bg-gradient-to-br ${g.orb} blur-xl`}
+                  animate={isSpot ? { scale: [1, 1.4, 1], opacity: [0.5, 1, 0.5] } : { scale: 1, opacity: 0.3 }}
                   transition={{ duration: 2.2, repeat: isSpot ? Infinity : 0, ease: "easeInOut" }}
                 />
-                {/* shine on hover */}
                 <div className="pointer-events-none absolute inset-0 -translate-x-full bg-gradient-to-r from-transparent via-white/10 to-transparent transition-transform duration-700 group-hover:translate-x-full" />
 
-                <div className="relative">
+                <div className="relative flex items-start gap-2">
                   <motion.div
-                    className={`inline-flex h-11 w-11 items-center justify-center rounded-xl bg-gradient-to-br ${g.pill} text-white shadow-lg ${g.glow}`}
-                    animate={isSpot ? { rotate: [0, -6, 6, 0], scale: [1, 1.08, 1] } : { rotate: 0, scale: 1 }}
+                    className={`inline-flex h-7 w-7 shrink-0 items-center justify-center rounded-md bg-gradient-to-br ${g.pill} text-white shadow ${g.glow}`}
+                    animate={isSpot ? { rotate: [0, -6, 6, 0], scale: [1, 1.1, 1] } : { rotate: 0, scale: 1 }}
                     transition={{ duration: 1.4, ease: "easeInOut" }}
-                    whileHover={{ rotate: -8, scale: 1.1 }}
                   >
-                    <f.icon className="h-5 w-5" />
+                    <f.icon className="h-3.5 w-3.5" />
                   </motion.div>
-                  <h3 className="mt-4 text-sm font-semibold text-foreground">{f.title}</h3>
-                  <p className="mt-1 text-xs leading-relaxed text-muted-foreground">{f.desc}</p>
-
-                  {/* underline accent */}
-                  <motion.div
-                    className={`mt-4 h-0.5 rounded-full bg-gradient-to-r ${g.pill}`}
-                    initial={{ scaleX: 0, originX: 0 }}
-                    animate={{ scaleX: isSpot ? 1 : 0 }}
-                    transition={{ duration: 0.6, ease: "easeOut" }}
-                  />
+                  <div className="min-w-0">
+                    <h3 className="text-[11px] font-semibold leading-tight text-foreground">{f.title}</h3>
+                    <p className="mt-0.5 line-clamp-2 text-[10px] leading-snug text-muted-foreground">{f.desc}</p>
+                  </div>
                 </div>
               </motion.div>
             );

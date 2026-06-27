@@ -31,13 +31,26 @@ export function HeroSection() {
           </motion.div>
 
           <motion.div
-            initial={{ opacity: 0, y: 14 }}
-            animate={{ opacity: 1, y: 0 }}
-            transition={{ duration: 0.5, delay: 0.2 }}
-            className="inline-flex items-center gap-2 rounded-full border border-brand/20 bg-brand-soft px-3 py-1 text-xs font-semibold text-brand"
+            initial={{ opacity: 0, scale: 0.9, y: 14 }}
+            animate={{ opacity: 1, scale: 1, y: 0 }}
+            transition={{ type: "spring", stiffness: 220, damping: 16, delay: 0.2 }}
+            className="relative inline-flex items-center gap-2 overflow-hidden rounded-full bg-gradient-to-r from-brand via-sky-500 to-health px-4 py-1.5 text-sm font-bold uppercase tracking-wider text-white shadow-lg shadow-brand/40 ring-1 ring-white/30"
           >
-            <Sparkles className="h-3.5 w-3.5" />
-            HealthTech sénégalaise
+            <motion.span
+              aria-hidden
+              className="absolute inset-0 -translate-x-full bg-gradient-to-r from-transparent via-white/40 to-transparent"
+              animate={{ x: ["-100%", "200%"] }}
+              transition={{ duration: 2.4, repeat: Infinity, ease: "easeInOut", repeatDelay: 1.2 }}
+            />
+            <motion.span
+              aria-hidden
+              animate={{ rotate: [0, 20, -10, 0], scale: [1, 1.2, 1] }}
+              transition={{ duration: 2.2, repeat: Infinity, ease: "easeInOut" }}
+              className="relative"
+            >
+              <Sparkles className="h-3.5 w-3.5" />
+            </motion.span>
+            <span className="relative">HealthTech sénégalaise</span>
           </motion.div>
 
           <motion.h1
