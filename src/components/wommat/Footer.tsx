@@ -1,6 +1,7 @@
 import { Link } from "@tanstack/react-router";
 import { Facebook, Linkedin, Mail, MessageCircle } from "lucide-react";
 import { Logo } from "./Logo";
+import { APP_STORE_URL, PLAY_STORE_URL } from "@/lib/store-links";
 
 export function Footer() {
   return (
@@ -50,10 +51,10 @@ export function Footer() {
             <li><Link to="/legal/terms" className="hover:text-foreground">Conditions générales</Link></li>
           </ul>
           <div className="mt-5 flex flex-col gap-2">
-            <a href="#" className="inline-flex items-center gap-2 rounded-xl border border-border bg-background px-3 py-2 text-xs font-medium hover:border-brand">
+            <a href={PLAY_STORE_URL} target="_blank" rel="noopener noreferrer" className="inline-flex items-center gap-2 rounded-xl border border-border bg-background px-3 py-2 text-xs font-medium hover:border-brand">
               <span aria-hidden>▶</span> Google Play
             </a>
-            <a href="#" className="inline-flex items-center gap-2 rounded-xl border border-border bg-background px-3 py-2 text-xs font-medium hover:border-brand">
+            <a href={APP_STORE_URL} target="_blank" rel="noopener noreferrer" className="inline-flex items-center gap-2 rounded-xl border border-border bg-background px-3 py-2 text-xs font-medium hover:border-brand">
               <span aria-hidden></span> App Store
             </a>
           </div>

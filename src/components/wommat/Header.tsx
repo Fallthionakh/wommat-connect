@@ -3,6 +3,7 @@ import { Menu, X } from "lucide-react";
 import { Logo } from "./Logo";
 import { NAV_LINKS } from "@/content/wommat";
 import { Button } from "@/components/ui/button";
+import { handleDownloadClick } from "@/lib/store-links";
 
 export function Header() {
   const [scrolled, setScrolled] = useState(false);
@@ -45,7 +46,7 @@ export function Header() {
             <a href="#contact">Démo</a>
           </Button>
           <Button asChild size="sm" className="rounded-full">
-            <a href="#telecharger">Télécharger</a>
+            <a href="#telecharger" onClick={(e) => handleDownloadClick(e)}>Télécharger</a>
           </Button>
         </div>
 
@@ -78,7 +79,7 @@ export function Header() {
                 <a href="#contact" onClick={() => setOpen(false)}>Démo</a>
               </Button>
               <Button asChild className="flex-1">
-                <a href="#telecharger" onClick={() => setOpen(false)}>Télécharger</a>
+                <a href="#telecharger" onClick={(e) => { handleDownloadClick(e); setOpen(false); }}>Télécharger</a>
               </Button>
             </div>
           </nav>
