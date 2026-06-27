@@ -74,7 +74,6 @@ export const FEATURES = [
   { icon: MapPin, title: "Géolocalisation", desc: "Structures de santé autour de vous en un instant." },
   { icon: MessageCircle, title: "Communication patients", desc: "Canal direct structure ↔ patient." },
   { icon: LayoutDashboard, title: "Tableau de bord", desc: "Pilotage complet pour les structures." },
-  { icon: History, title: "Historique médical", desc: "Votre dossier centralisé et accessible." },
   { icon: CalendarX, title: "Gestion annulations", desc: "Reprogrammation fluide en cas d'imprévu." },
   { icon: TriangleAlert, title: "Alertes grèves", desc: "Soyez informé des perturbations en avance." },
   { icon: Stethoscope, title: "Orientation spécialistes", desc: "Trouvez le bon professionnel rapidement." },
