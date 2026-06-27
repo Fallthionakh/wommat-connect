@@ -5,7 +5,7 @@ import { HeroSection } from "@/components/wommat/sections/HeroSection";
 import { PainPointsSection } from "@/components/wommat/sections/PainPointsSection";
 import { SolutionFlowSection } from "@/components/wommat/sections/SolutionFlowSection";
 import { FeaturesGrid } from "@/components/wommat/sections/FeaturesGrid";
-import { HowItWorksTimeline } from "@/components/wommat/sections/HowItWorksTimeline";
+import { SearchStructureFlow } from "@/components/wommat/sections/SearchStructureFlow";
 import { UsersSegmentsSection } from "@/components/wommat/sections/UsersSegmentsSection";
 import { KeyNumbersSection } from "@/components/wommat/sections/KeyNumbersSection";
 import { AppDemoSection } from "@/components/wommat/sections/AppDemoSection";
