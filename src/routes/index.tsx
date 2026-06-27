@@ -60,7 +60,7 @@ function Index() {
         <PainPointsSection />
         <SolutionFlowSection />
         <FeaturesGrid />
-        <HowItWorksTimeline />
+        <SearchStructureFlow />
         <UsersSegmentsSection />
         <KeyNumbersSection />
         <AppDemoSection />
