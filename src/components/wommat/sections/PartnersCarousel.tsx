@@ -1,6 +1,15 @@
 import { Hospital, Stethoscope, ScanLine, FlaskConical, GraduationCap, Pill, Building2 } from "lucide-react";
 import { PARTNERS } from "@/content/wommat";
 import { SectionHeading } from "../SectionHeading";
+import barthymeeLogo from "@/assets/partners/barthymee.jpeg.asset.json";
+import bioahwaLogo from "@/assets/partners/bioahwa.png.asset.json";
+import iupLogo from "@/assets/partners/iup-sante.png.asset.json";
+
+const LOGOS: { match: (n: string) => boolean; src: string; alt: string }[] = [
+  { match: (n) => n.toLowerCase().includes("barthym"), src: barthymeeLogo.url, alt: "Hôpital Barthymée" },
+  { match: (n) => n.toLowerCase().includes("bioahwa"), src: bioahwaLogo.url, alt: "BIO AHWA du Rail" },
+  { match: (n) => n.toLowerCase().includes("iup"), src: iupLogo.url, alt: "IUP Santé" },
+];
 
 type Kind = "hopital" | "clinique" | "imagerie" | "labo" | "institut" | "pharmacie" | "autre";
 
