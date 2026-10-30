@@ -9,15 +9,75 @@
 // Additionally, you should also exclude this file from your linter and/or formatter to prevent it from being checked or modified.
 
 import { Route as rootRouteImport } from './routes/__root'
+import { Route as VisionRouteImport } from './routes/vision'
+import { Route as UtilisateursRouteImport } from './routes/utilisateurs'
+import { Route as TelechargerRouteImport } from './routes/telecharger'
+import { Route as SolutionRouteImport } from './routes/solution'
 import { Route as SitemapDotxmlRouteImport } from './routes/sitemap[.]xml'
+import { Route as PourquoiRouteImport } from './routes/pourquoi'
+import { Route as PartenairesRouteImport } from './routes/partenaires'
+import { Route as FonctionnalitesRouteImport } from './routes/fonctionnalites'
+import { Route as FaqRouteImport } from './routes/faq'
+import { Route as DemonstrationRouteImport } from './routes/demonstration'
+import { Route as ContactRouteImport } from './routes/contact'
 import { Route as IndexRouteImport } from './routes/index'
 import { Route as LegalTermsRouteImport } from './routes/legal.terms'
 import { Route as LegalPrivacyRouteImport } from './routes/legal.privacy'
 import { Route as LegalMentionsRouteImport } from './routes/legal.mentions'
 
+const VisionRoute = VisionRouteImport.update({
+  id: '/vision',
+  path: '/vision',
+  getParentRoute: () => rootRouteImport,
+} as any)
+const UtilisateursRoute = UtilisateursRouteImport.update({
+  id: '/utilisateurs',
+  path: '/utilisateurs',
+  getParentRoute: () => rootRouteImport,
+} as any)
+const TelechargerRoute = TelechargerRouteImport.update({
+  id: '/telecharger',
+  path: '/telecharger',
+  getParentRoute: () => rootRouteImport,
+} as any)
+const SolutionRoute = SolutionRouteImport.update({
+  id: '/solution',
+  path: '/solution',
+  getParentRoute: () => rootRouteImport,
+} as any)
 const SitemapDotxmlRoute = SitemapDotxmlRouteImport.update({
   id: '/sitemap.xml',
   path: '/sitemap.xml',
+  getParentRoute: () => rootRouteImport,
+} as any)
+const PourquoiRoute = PourquoiRouteImport.update({
+  id: '/pourquoi',
+  path: '/pourquoi',
+  getParentRoute: () => rootRouteImport,
+} as any)
+const PartenairesRoute = PartenairesRouteImport.update({
+  id: '/partenaires',
+  path: '/partenaires',
+  getParentRoute: () => rootRouteImport,
+} as any)
+const FonctionnalitesRoute = FonctionnalitesRouteImport.update({
+  id: '/fonctionnalites',
+  path: '/fonctionnalites',
+  getParentRoute: () => rootRouteImport,
+} as any)
+const FaqRoute = FaqRouteImport.update({
+  id: '/faq',
+  path: '/faq',
+  getParentRoute: () => rootRouteImport,
+} as any)
+const DemonstrationRoute = DemonstrationRouteImport.update({
+  id: '/demonstration',
+  path: '/demonstration',
+  getParentRoute: () => rootRouteImport,
+} as any)
+const ContactRoute = ContactRouteImport.update({
+  id: '/contact',
+  path: '/contact',
   getParentRoute: () => rootRouteImport,
 } as any)
 const IndexRoute = IndexRouteImport.update({
@@ -43,14 +103,34 @@ const LegalMentionsRoute = LegalMentionsRouteImport.update({
 
 export interface FileRoutesByFullPath {
   '/': typeof IndexRoute
+  '/contact': typeof ContactRoute
+  '/demonstration': typeof DemonstrationRoute
+  '/faq': typeof FaqRoute
+  '/fonctionnalites': typeof FonctionnalitesRoute
+  '/partenaires': typeof PartenairesRoute
+  '/pourquoi': typeof PourquoiRoute
   '/sitemap.xml': typeof SitemapDotxmlRoute
+  '/solution': typeof SolutionRoute
+  '/telecharger': typeof TelechargerRoute
+  '/utilisateurs': typeof UtilisateursRoute
+  '/vision': typeof VisionRoute
   '/legal/mentions': typeof LegalMentionsRoute
   '/legal/privacy': typeof LegalPrivacyRoute
   '/legal/terms': typeof LegalTermsRoute
 }
 export interface FileRoutesByTo {
   '/': typeof IndexRoute
+  '/contact': typeof ContactRoute
+  '/demonstration': typeof DemonstrationRoute
+  '/faq': typeof FaqRoute
+  '/fonctionnalites': typeof FonctionnalitesRoute
+  '/partenaires': typeof PartenairesRoute
+  '/pourquoi': typeof PourquoiRoute
   '/sitemap.xml': typeof SitemapDotxmlRoute
+  '/solution': typeof SolutionRoute
+  '/telecharger': typeof TelechargerRoute
+  '/utilisateurs': typeof UtilisateursRoute
+  '/vision': typeof VisionRoute
   '/legal/mentions': typeof LegalMentionsRoute
   '/legal/privacy': typeof LegalPrivacyRoute
   '/legal/terms': typeof LegalTermsRoute
@@ -58,7 +138,17 @@ export interface FileRoutesByTo {
 export interface FileRoutesById {
   __root__: typeof rootRouteImport
   '/': typeof IndexRoute
+  '/contact': typeof ContactRoute
+  '/demonstration': typeof DemonstrationRoute
+  '/faq': typeof FaqRoute
+  '/fonctionnalites': typeof FonctionnalitesRoute
+  '/partenaires': typeof PartenairesRoute
+  '/pourquoi': typeof PourquoiRoute
   '/sitemap.xml': typeof SitemapDotxmlRoute
+  '/solution': typeof SolutionRoute
+  '/telecharger': typeof TelechargerRoute
+  '/utilisateurs': typeof UtilisateursRoute
+  '/vision': typeof VisionRoute
   '/legal/mentions': typeof LegalMentionsRoute
   '/legal/privacy': typeof LegalPrivacyRoute
   '/legal/terms': typeof LegalTermsRoute
@@ -67,21 +157,51 @@ export interface FileRouteTypes {
   fileRoutesByFullPath: FileRoutesByFullPath
   fullPaths:
     | '/'
+    | '/contact'
+    | '/demonstration'
+    | '/faq'
+    | '/fonctionnalites'
+    | '/partenaires'
+    | '/pourquoi'
     | '/sitemap.xml'
+    | '/solution'
+    | '/telecharger'
+    | '/utilisateurs'
+    | '/vision'
     | '/legal/mentions'
     | '/legal/privacy'
     | '/legal/terms'
   fileRoutesByTo: FileRoutesByTo
   to:
     | '/'
+    | '/contact'
+    | '/demonstration'
+    | '/faq'
+    | '/fonctionnalites'
+    | '/partenaires'
+    | '/pourquoi'
     | '/sitemap.xml'
+    | '/solution'
+    | '/telecharger'
+    | '/utilisateurs'
+    | '/vision'
     | '/legal/mentions'
     | '/legal/privacy'
     | '/legal/terms'
   id:
     | '__root__'
     | '/'
+    | '/contact'
+    | '/demonstration'
+    | '/faq'
+    | '/fonctionnalites'
+    | '/partenaires'
+    | '/pourquoi'
     | '/sitemap.xml'
+    | '/solution'
+    | '/telecharger'
+    | '/utilisateurs'
+    | '/vision'
     | '/legal/mentions'
     | '/legal/privacy'
     | '/legal/terms'
@@ -89,7 +209,17 @@ export interface FileRouteTypes {
 }
 export interface RootRouteChildren {
   IndexRoute: typeof IndexRoute
+  ContactRoute: typeof ContactRoute
+  DemonstrationRoute: typeof DemonstrationRoute
+  FaqRoute: typeof FaqRoute
+  FonctionnalitesRoute: typeof FonctionnalitesRoute
+  PartenairesRoute: typeof PartenairesRoute
+  PourquoiRoute: typeof PourquoiRoute
   SitemapDotxmlRoute: typeof SitemapDotxmlRoute
+  SolutionRoute: typeof SolutionRoute
+  TelechargerRoute: typeof TelechargerRoute
+  UtilisateursRoute: typeof UtilisateursRoute
+  VisionRoute: typeof VisionRoute
   LegalMentionsRoute: typeof LegalMentionsRoute
   LegalPrivacyRoute: typeof LegalPrivacyRoute
   LegalTermsRoute: typeof LegalTermsRoute
@@ -97,11 +227,81 @@ export interface RootRouteChildren {
 
 declare module '@tanstack/react-router' {
   interface FileRoutesByPath {
+    '/vision': {
+      id: '/vision'
+      path: '/vision'
+      fullPath: '/vision'
+      preLoaderRoute: typeof VisionRouteImport
+      parentRoute: typeof rootRouteImport
+    }
+    '/utilisateurs': {
+      id: '/utilisateurs'
+      path: '/utilisateurs'
+      fullPath: '/utilisateurs'
+      preLoaderRoute: typeof UtilisateursRouteImport
+      parentRoute: typeof rootRouteImport
+    }
+    '/telecharger': {
+      id: '/telecharger'
+      path: '/telecharger'
+      fullPath: '/telecharger'
+      preLoaderRoute: typeof TelechargerRouteImport
+      parentRoute: typeof rootRouteImport
+    }
+    '/solution': {
+      id: '/solution'
+      path: '/solution'
+      fullPath: '/solution'
+      preLoaderRoute: typeof SolutionRouteImport
+      parentRoute: typeof rootRouteImport
+    }
     '/sitemap.xml': {
       id: '/sitemap.xml'
       path: '/sitemap.xml'
       fullPath: '/sitemap.xml'
       preLoaderRoute: typeof SitemapDotxmlRouteImport
+      parentRoute: typeof rootRouteImport
+    }
+    '/pourquoi': {
+      id: '/pourquoi'
+      path: '/pourquoi'
+      fullPath: '/pourquoi'
+      preLoaderRoute: typeof PourquoiRouteImport
+      parentRoute: typeof rootRouteImport
+    }
+    '/partenaires': {
+      id: '/partenaires'
+      path: '/partenaires'
+      fullPath: '/partenaires'
+      preLoaderRoute: typeof PartenairesRouteImport
+      parentRoute: typeof rootRouteImport
+    }
+    '/fonctionnalites': {
+      id: '/fonctionnalites'
+      path: '/fonctionnalites'
+      fullPath: '/fonctionnalites'
+      preLoaderRoute: typeof FonctionnalitesRouteImport
+      parentRoute: typeof rootRouteImport
+    }
+    '/faq': {
+      id: '/faq'
+      path: '/faq'
+      fullPath: '/faq'
+      preLoaderRoute: typeof FaqRouteImport
+      parentRoute: typeof rootRouteImport
+    }
+    '/demonstration': {
+      id: '/demonstration'
+      path: '/demonstration'
+      fullPath: '/demonstration'
+      preLoaderRoute: typeof DemonstrationRouteImport
+      parentRoute: typeof rootRouteImport
+    }
+    '/contact': {
+      id: '/contact'
+      path: '/contact'
+      fullPath: '/contact'
+      preLoaderRoute: typeof ContactRouteImport
       parentRoute: typeof rootRouteImport
     }
     '/': {
@@ -137,7 +337,17 @@ declare module '@tanstack/react-router' {
 
 const rootRouteChildren: RootRouteChildren = {
   IndexRoute: IndexRoute,
+  ContactRoute: ContactRoute,
+  DemonstrationRoute: DemonstrationRoute,
+  FaqRoute: FaqRoute,
+  FonctionnalitesRoute: FonctionnalitesRoute,
+  PartenairesRoute: PartenairesRoute,
+  PourquoiRoute: PourquoiRoute,
   SitemapDotxmlRoute: SitemapDotxmlRoute,
+  SolutionRoute: SolutionRoute,
+  TelechargerRoute: TelechargerRoute,
+  UtilisateursRoute: UtilisateursRoute,
+  VisionRoute: VisionRoute,
   LegalMentionsRoute: LegalMentionsRoute,
   LegalPrivacyRoute: LegalPrivacyRoute,
   LegalTermsRoute: LegalTermsRoute,
