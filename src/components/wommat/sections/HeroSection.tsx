@@ -1,3 +1,6 @@
+import { Link } from "@tanstack/react-router";
+import { AppLogo } from "../Logo";
+import { handleDownloadClick } from "@/lib/store-links";
 import { motion } from "motion/react";
 import { ArrowRight, Download, PlayCircle, Shield, Sparkles } from "lucide-react";
 import { Button } from "@/components/ui/button";
@@ -5,7 +8,7 @@ import wommatLogo from "@/assets/wommat-logo-glow.png.asset.json";
 
 export function HeroSection() {
   return (
-    <section id="top" className="relative overflow-hidden pt-28 pb-20 sm:pt-32 md:pb-28">
+    <section id="top" className="relative overflow-hidden pt-8 pb-10 sm:pt-10 md:pb-12">
       {/* Background orbs */}
       <div aria-hidden className="pointer-events-none absolute inset-0 -z-10">
         <div className="absolute -top-32 -left-32 h-96 w-96 rounded-full bg-brand/15 blur-3xl" />
@@ -81,16 +84,16 @@ export function HeroSection() {
             className="mt-8 flex flex-wrap items-center gap-3"
           >
             <Button asChild size="lg" className="h-12 rounded-full px-6 text-sm shadow-lg shadow-brand/25">
-              <a href="#telecharger">
+              <Link to="/telecharger" onClick={handleDownloadClick}>
                 <Download className="mr-1 h-4 w-4" />
                 Télécharger l'application
-              </a>
+              </Link>
             </Button>
             <Button asChild size="lg" variant="outline" className="h-12 rounded-full px-6 text-sm">
-              <a href="#contact">
+              <Link to="/contact">
                 <PlayCircle className="mr-1 h-4 w-4" />
                 Demander une démonstration
-              </a>
+              </Link>
             </Button>
           </motion.div>
 
@@ -124,7 +127,7 @@ function HeroVisual() {
       initial={{ opacity: 0, scale: 0.96 }}
       animate={{ opacity: 1, scale: 1 }}
       transition={{ duration: 0.7, delay: 0.1 }}
-      className="relative mx-auto w-full max-w-md"
+      className="relative mx-auto w-full max-w-xs"
     >
       <div className="relative aspect-[9/16] w-full">
         {/* Phone frame */}
@@ -133,7 +136,7 @@ function HeroVisual() {
             {/* Status */}
             <div className="flex items-center justify-between px-6 pt-5 text-[10px] font-semibold text-muted-foreground">
               <span>09:41</span>
-              <span>WOMMAT</span>
+              <AppLogo className="h-8 w-8 rounded-full" />
             </div>
 
             <div className="px-5 pt-4">

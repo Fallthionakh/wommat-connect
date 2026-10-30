@@ -1,8 +1,7 @@
 import { createFileRoute } from "@tanstack/react-router";
 import type {} from "@tanstack/react-start";
 
-// TODO: replace with your project URL once a project name or custom domain is set.
-const BASE_URL = "";
+const BASE_URL = "https://wommat-connect.lovable.app";
 
 export const Route = createFileRoute("/sitemap.xml")({
   server: {
@@ -10,6 +9,16 @@ export const Route = createFileRoute("/sitemap.xml")({
       GET: async () => {
         const entries = [
           { path: "/", changefreq: "weekly", priority: "1.0" },
+          { path: "/pourquoi", changefreq: "monthly", priority: "0.7" },
+          { path: "/solution", changefreq: "monthly", priority: "0.7" },
+          { path: "/fonctionnalites", changefreq: "monthly", priority: "0.7" },
+          { path: "/utilisateurs", changefreq: "monthly", priority: "0.7" },
+          { path: "/demonstration", changefreq: "monthly", priority: "0.7" },
+          { path: "/partenaires", changefreq: "monthly", priority: "0.7" },
+          { path: "/vision", changefreq: "monthly", priority: "0.7" },
+          { path: "/faq", changefreq: "monthly", priority: "0.7" },
+          { path: "/contact", changefreq: "monthly", priority: "0.7" },
+          { path: "/telecharger", changefreq: "monthly", priority: "0.7" },
           { path: "/legal/mentions", changefreq: "yearly", priority: "0.3" },
           { path: "/legal/privacy", changefreq: "yearly", priority: "0.3" },
           { path: "/legal/terms", changefreq: "yearly", priority: "0.3" },

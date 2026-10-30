@@ -11,6 +11,8 @@ import { useEffect, type ReactNode } from "react";
 
 import appCss from "../styles.css?url";
 import { reportLovableError } from "../lib/lovable-error-reporting";
+import { Header } from "@/components/wommat/Header";
+import { Footer } from "@/components/wommat/Footer";
 import { Toaster } from "@/components/ui/sonner";
 
 function NotFoundComponent() {
@@ -89,11 +91,10 @@ export const Route = createRootRouteWithContext<{ queryClient: QueryClient }>()(
       { name: "twitter:title", content: "WOMMAT — Santé connectée" },
       { property: "og:description", content: "WOMMAT, la santé connectée au Sénégal." },
       { name: "twitter:description", content: "WOMMAT, la santé connectée au Sénégal." },
-      { property: "og:image", content: "https://storage.googleapis.com/gpt-engineer-file-uploads/NFmdJ4yvsZS3MY7bw4bQ3JoYUmQ2/social-images/social-1782553985255-lo_go_emission.webp" },
-      { name: "twitter:image", content: "https://storage.googleapis.com/gpt-engineer-file-uploads/NFmdJ4yvsZS3MY7bw4bQ3JoYUmQ2/social-images/social-1782553985255-lo_go_emission.webp" },
     ],
     links: [
       { rel: "stylesheet", href: appCss },
+      { rel: "icon", type: "image/png", href: "/favicon.png" },
       { rel: "preconnect", href: "https://fonts.googleapis.com" },
       { rel: "preconnect", href: "https://fonts.gstatic.com", crossOrigin: "anonymous" },
       {
@@ -140,7 +141,11 @@ function RootComponent() {
 
   return (
     <QueryClientProvider client={queryClient}>
-      <Outlet />
+      <div className="flex min-h-screen flex-col bg-background">
+        <Header />
+        <main id="main-content" className="flex-1 pt-20"><Outlet /></main>
+        <Footer />
+      </div>
       <Toaster />
     </QueryClientProvider>
   );

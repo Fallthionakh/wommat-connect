@@ -24,13 +24,13 @@ import {
 } from "lucide-react";
 
 export const NAV_LINKS = [
-  { href: "#pourquoi", label: "Pourquoi WOMMAT" },
-  { href: "#solution", label: "Solution" },
-  { href: "#fonctionnalites", label: "Fonctionnalités" },
-  { href: "#utilisateurs", label: "Utilisateurs" },
-  { href: "#demonstration", label: "Démonstration" },
-  { href: "#faq", label: "FAQ" },
-  { href: "#contact", label: "Contact" },
+  { to: "/pourquoi", label: "Pourquoi WOMMAT" },
+  { to: "/solution", label: "Organisations" },
+  { to: "/fonctionnalites", label: "Fonctionnalités" },
+  { to: "/utilisateurs", label: "Utilisateurs" },
+  { to: "/demonstration", label: "Démo" },
+  { to: "/partenaires", label: "Partenaires" },
+  { to: "/faq", label: "FAQ" },
 ] as const;
 
 export const PAIN_POINTS = [

@@ -1,89 +1,52 @@
 import { useEffect, useState } from "react";
-import { Menu, X } from "lucide-react";
+import { Link, useLocation } from "@tanstack/react-router";
+import { Menu, X, Download, ArrowUpRight } from "lucide-react";
 import { Logo } from "./Logo";
 import { NAV_LINKS } from "@/content/wommat";
 import { Button } from "@/components/ui/button";
 import { handleDownloadClick } from "@/lib/store-links";
 
 export function Header() {
-  const [scrolled, setScrolled] = useState(false);
   const [open, setOpen] = useState(false);
-
-  useEffect(() => {
-    const onScroll = () => setScrolled(window.scrollY > 12);
-    onScroll();
-    window.addEventListener("scroll", onScroll, { passive: true });
-    return () => window.removeEventListener("scroll", onScroll);
-  }, []);
-
+  const pathname = useLocation({ select: (location) => location.pathname });
+  useEffect(() => { setOpen(false); }, [pathname]);
   return (
-    <header
-      className={`fixed inset-x-0 top-0 z-50 transition-all duration-300 ${
-        scrolled
-          ? "border-b border-border/60 bg-background/85 backdrop-blur-md"
-          : "bg-transparent"
-      }`}
-    >
-      <div className="container-prose flex h-16 items-center justify-between gap-6">
-        <a href="#top" aria-label="WOMMAT — accueil">
-          <Logo />
-        </a>
-
-        <nav className="hidden items-center gap-7 lg:flex" aria-label="Navigation principale">
-          {NAV_LINKS.map((l) => (
-            <a
-              key={l.href}
-              href={l.href}
-              className="text-sm font-medium text-muted-foreground transition-colors hover:text-foreground"
-            >
-              {l.label}
-            </a>
+    <header className="fixed inset-x-0 top-0 z-50 border-b border-border bg-background/95 backdrop-blur-md">
+      <div className="container-prose flex h-20 items-center justify-between gap-4">
+        <Link to="/" aria-label="WOMMAT — accueil"><Logo /></Link>
+        <nav className="hidden items-center gap-1 xl:flex" aria-label="Navigation principale">
+          {NAV_LINKS.map((link) => (
+            <Button key={link.to} asChild variant="ghost" size="sm" className="h-9 px-2.5">
+              <Link to={link.to} activeOptions={{ exact: true }} activeProps={{ className: "bg-brand-soft text-brand" }} inactiveProps={{ className: "text-muted-foreground" }}>{link.label}</Link>
+            </Button>
           ))}
         </nav>
-
-        <div className="hidden items-center gap-2 lg:flex">
-          <Button asChild variant="ghost" size="sm">
-            <a href="#contact">Démo</a>
+        <div className="flex items-center gap-2">
+          <Button asChild variant="outline" size="sm" className="hidden sm:inline-flex">
+            <Link to="/contact">Contact <ArrowUpRight /></Link>
           </Button>
-          <Button asChild size="sm" className="rounded-full">
-            <a href="#telecharger" onClick={(e) => handleDownloadClick(e)}>Télécharger</a>
+          <Button asChild size="sm" className="hidden sm:inline-flex">
+            <Link to="/telecharger" onClick={handleDownloadClick}><Download /> Télécharger</Link>
+          </Button>
+          <Button variant="outline" size="icon" className="xl:hidden" onClick={() => setOpen((value) => !value)} aria-label={open ? "Fermer le menu" : "Ouvrir le menu"} aria-expanded={open} aria-controls="mobile-navigation">
+            {open ? <X /> : <Menu />}
           </Button>
         </div>
-
-        <button
-          type="button"
-          className="inline-flex h-10 w-10 items-center justify-center rounded-full border border-border bg-background lg:hidden"
-          onClick={() => setOpen((v) => !v)}
-          aria-label={open ? "Fermer le menu" : "Ouvrir le menu"}
-          aria-expanded={open}
-        >
-          {open ? <X className="h-5 w-5" /> : <Menu className="h-5 w-5" />}
-        </button>
       </div>
-
       {open && (
-        <div className="border-t border-border bg-background/95 backdrop-blur lg:hidden">
-          <nav className="container-prose flex flex-col gap-1 py-4">
-            {NAV_LINKS.map((l) => (
-              <a
-                key={l.href}
-                href={l.href}
-                onClick={() => setOpen(false)}
-                className="rounded-lg px-3 py-2 text-sm font-medium text-foreground hover:bg-muted"
-              >
-                {l.label}
-              </a>
+        <nav id="mobile-navigation" className="max-h-[calc(100dvh-5rem)] overflow-y-auto border-t border-border bg-background xl:hidden" aria-label="Navigation mobile">
+          <div className="container-prose grid gap-1 py-4">
+            {[{ to: "/", label: "Accueil" }, ...NAV_LINKS, { to: "/vision", label: "Notre vision" }].map((link) => (
+              <Button key={link.to} asChild variant="ghost" className="justify-start">
+                <Link to={link.to} onClick={() => setOpen(false)} activeOptions={{ exact: true }} activeProps={{ className: "bg-brand-soft text-brand" }}>{link.label}</Link>
+              </Button>
             ))}
-            <div className="mt-2 flex gap-2 px-3">
-              <Button asChild variant="outline" className="flex-1">
-                <a href="#contact" onClick={() => setOpen(false)}>Démo</a>
-              </Button>
-              <Button asChild className="flex-1">
-                <a href="#telecharger" onClick={(e) => { handleDownloadClick(e); setOpen(false); }}>Télécharger</a>
-              </Button>
+            <div className="mt-3 flex flex-wrap gap-2 border-t border-border pt-4">
+              <Button asChild variant="outline"><Link to="/contact" onClick={() => setOpen(false)}>Contact <ArrowUpRight /></Link></Button>
+              <Button asChild><Link to="/telecharger" onClick={(event) => { handleDownloadClick(event); setOpen(false); }}><Download /> Télécharger</Link></Button>
             </div>
-          </nav>
-        </div>
+          </div>
+        </nav>
       )}
     </header>
   );

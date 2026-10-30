@@ -1,3 +1,5 @@
+import { Link } from "@tanstack/react-router";
+import { Button } from "@/components/ui/button";
 import { motion } from "motion/react";
 
 import { Activity, Clock, Gauge, BellRing, ArrowRight, TrendingUp, Building2 } from "lucide-react";
@@ -134,17 +136,12 @@ export function SolutionFlowSection() {
                 matériel — vos patients vous trouvent, vous communiquez, vous pilotez.
               </p>
               <div className="mt-7 flex flex-wrap gap-3">
-                <a
-                  href="#contact"
-                  onClick={(e) => {
-                    e.preventDefault();
-                    document.getElementById("contact")?.scrollIntoView({ behavior: "smooth", block: "start" });
-                  }}
-                  className="group inline-flex items-center gap-2 rounded-full bg-white px-6 py-3 text-sm font-bold text-brand shadow-xl transition-all hover:scale-105 hover:shadow-2xl"
-                >
-                  Enrôler ma structure
-                  <ArrowRight className="h-4 w-4 transition-transform group-hover:translate-x-1" />
-                </a>
+                <Button asChild size="lg" variant="secondary" className="group h-auto rounded-full px-6 py-3 font-bold">
+                  <Link to="/contact">
+                    Enrôler ma structure
+                    <ArrowRight className="h-4 w-4 transition-transform group-hover:translate-x-1" />
+                  </Link>
+                </Button>
                 <a
                   href="tel:+221775351493"
                   className="inline-flex items-center gap-2 rounded-full border border-white/30 bg-white/10 px-6 py-3 text-sm font-semibold text-white backdrop-blur transition-all hover:bg-white/20"
