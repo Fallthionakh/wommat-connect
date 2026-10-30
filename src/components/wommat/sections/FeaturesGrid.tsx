@@ -70,7 +70,7 @@ export function FeaturesGrid() {
                   </motion.div>
                   <div className="min-w-0">
                     <h3 className="text-sm font-semibold leading-tight text-foreground">{f.title}</h3>
-                    <p className="mt-1 line-clamp-2 text-xs leading-snug text-muted-foreground">{f.desc}</p>
+                    <p className="mt-1 text-xs leading-snug text-muted-foreground">{f.desc}</p>
                   </div>
                 </div>
               </motion.div>
