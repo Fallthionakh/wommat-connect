@@ -86,11 +86,10 @@ export function ContactSection() {
             </Button>
             <a
               href={WHATSAPP_CONSEILLER_URL}
-              target="_blank"
-              rel="noopener noreferrer"
-              className="flex w-full items-center justify-center gap-2 rounded-full border border-emerald-500/40 bg-emerald-500/10 px-6 py-3 text-sm font-semibold text-emerald-700 transition-all hover:border-emerald-500 hover:bg-emerald-500/20 dark:text-emerald-300"
+              target="_top"
+              className="flex w-full items-center justify-center gap-2 rounded-full border border-whatsapp/45 bg-whatsapp-soft px-6 py-3 text-sm font-semibold text-whatsapp-deep transition-all hover:border-whatsapp hover:bg-whatsapp/15"
             >
-              <WhatsAppIcon className="h-4 w-4" />
+              <WhatsAppIcon className="h-4 w-4 text-whatsapp" />
               Ou ouvrir WhatsApp
             </a>
           </motion.form>
@@ -125,6 +124,7 @@ export function ContactSection() {
                   Icon={WhatsAppIcon}
                   label="WhatsApp"
                   href={WHATSAPP_CONSEILLER_URL}
+                  iconClass="text-whatsapp"
                 />
                 <SocialBtn Icon={Facebook} label="Facebook" />
                 <SocialBtn Icon={Linkedin} label="LinkedIn" />
@@ -161,19 +161,20 @@ function SocialBtn({
   Icon,
   label,
   href = "#",
+  iconClass = "",
 }: {
   Icon: React.ElementType;
   label: string;
   href?: string;
+  iconClass?: string;
 }) {
   return (
     <a
       href={href}
-      target={href.startsWith("http") ? "_blank" : undefined}
-      rel={href.startsWith("http") ? "noopener noreferrer" : undefined}
+      target={href.startsWith("http") ? "_top" : undefined}
       className="inline-flex items-center gap-2 rounded-full border border-border bg-background px-3 py-1.5 text-xs font-medium text-foreground hover:border-brand hover:text-brand"
     >
-      <Icon className="h-3.5 w-3.5" /> {label}
+      <Icon className={`h-3.5 w-3.5 ${iconClass}`} /> {label}
     </a>
   );
 }

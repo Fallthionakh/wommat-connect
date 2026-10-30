@@ -17,20 +17,19 @@ export function Footer() {
           </p>
           <div className="flex gap-2 pt-1">
             {[
-              { Icon: WhatsAppIcon, href: WHATSAPP_CONSEILLER_URL, label: "WhatsApp" },
-              { Icon: Facebook, href: "#", label: "Facebook" },
-              { Icon: Linkedin, href: "#", label: "LinkedIn" },
-              { Icon: Mail, href: "mailto:wommatsn@gmail.com", label: "Email" },
-            ].map(({ Icon, href, label }) => (
+              { Icon: WhatsAppIcon, href: WHATSAPP_CONSEILLER_URL, label: "WhatsApp", iconClass: "text-whatsapp" },
+              { Icon: Facebook, href: "#", label: "Facebook", iconClass: "" },
+              { Icon: Linkedin, href: "#", label: "LinkedIn", iconClass: "" },
+              { Icon: Mail, href: "mailto:wommatsn@gmail.com", label: "Email", iconClass: "" },
+            ].map(({ Icon, href, label, iconClass }) => (
               <a
                 key={label}
                 href={href}
                 aria-label={label}
-                target={href.startsWith("http") ? "_blank" : undefined}
-                rel={href.startsWith("http") ? "noopener noreferrer" : undefined}
+                target={href.startsWith("http") ? "_top" : undefined}
                 className="inline-flex h-8 w-8 items-center justify-center rounded-full border border-border bg-background text-muted-foreground transition-colors hover:border-brand hover:text-brand"
               >
-                <Icon className="h-3.5 w-3.5" />
+                <Icon className={`h-3.5 w-3.5 ${iconClass}`} />
               </a>
             ))}
           </div>
