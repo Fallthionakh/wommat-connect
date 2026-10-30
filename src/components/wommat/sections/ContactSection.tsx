@@ -1,7 +1,9 @@
 import { useState } from "react";
 import { z } from "zod";
 import { motion } from "motion/react";
-import { Facebook, Linkedin, Mail, MapPin, MessageCircle, Phone, Send } from "lucide-react";
+import { Facebook, Linkedin, Mail, MapPin, Phone, Send } from "lucide-react";
+import { WhatsAppIcon } from "../WhatsAppIcon";
+import { WHATSAPP_CONSEILLER_URL } from "@/lib/whatsapp";
 import { toast } from "sonner";
 import { Button } from "@/components/ui/button";
 import { Input } from "@/components/ui/input";
@@ -82,6 +84,15 @@ export function ContactSection() {
               <Send className="mr-2 h-4 w-4" />
               {submitting ? "Envoi…" : "Envoyer le message"}
             </Button>
+            <a
+              href={WHATSAPP_CONSEILLER_URL}
+              target="_blank"
+              rel="noopener noreferrer"
+              className="flex w-full items-center justify-center gap-2 rounded-full border border-emerald-500/40 bg-emerald-500/10 px-6 py-3 text-sm font-semibold text-emerald-700 transition-all hover:border-emerald-500 hover:bg-emerald-500/20 dark:text-emerald-300"
+            >
+              <WhatsAppIcon className="h-4 w-4" />
+              Ou ouvrir WhatsApp
+            </a>
           </motion.form>
 
           <div className="space-y-4">
@@ -110,7 +121,11 @@ export function ContactSection() {
                 <span className="font-semibold text-brand">wommatsupport</span>.
               </p>
               <div className="mt-5 flex flex-wrap gap-2">
-                <SocialBtn Icon={MessageCircle} label="WhatsApp" />
+                <SocialBtn
+                  Icon={WhatsAppIcon}
+                  label="WhatsApp"
+                  href={WHATSAPP_CONSEILLER_URL}
+                />
                 <SocialBtn Icon={Facebook} label="Facebook" />
                 <SocialBtn Icon={Linkedin} label="LinkedIn" />
               </div>
@@ -142,10 +157,20 @@ function Field({
   );
 }
 
-function SocialBtn({ Icon, label }: { Icon: React.ElementType; label: string }) {
+function SocialBtn({
+  Icon,
+  label,
+  href = "#",
+}: {
+  Icon: React.ElementType;
+  label: string;
+  href?: string;
+}) {
   return (
     <a
-      href="#"
+      href={href}
+      target={href.startsWith("http") ? "_blank" : undefined}
+      rel={href.startsWith("http") ? "noopener noreferrer" : undefined}
       className="inline-flex items-center gap-2 rounded-full border border-border bg-background px-3 py-1.5 text-xs font-medium text-foreground hover:border-brand hover:text-brand"
     >
       <Icon className="h-3.5 w-3.5" /> {label}

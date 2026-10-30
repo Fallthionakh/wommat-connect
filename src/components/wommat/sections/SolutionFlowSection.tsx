@@ -4,6 +4,8 @@ import { motion } from "motion/react";
 
 import { Activity, Clock, Gauge, BellRing, ArrowRight, TrendingUp, Building2 } from "lucide-react";
 import { SectionHeading } from "../SectionHeading";
+import { WhatsAppIcon } from "../WhatsAppIcon";
+import { WHATSAPP_CONSEILLER_URL } from "@/lib/whatsapp";
 import logoAsset from "@/assets/wommat-logo.png.asset.json";
 
 const PILLARS = [
@@ -143,9 +145,12 @@ export function SolutionFlowSection() {
                   </Link>
                 </Button>
                 <a
-                  href="tel:+221775351493"
-                  className="inline-flex items-center gap-2 rounded-full border border-white/30 bg-white/10 px-6 py-3 text-sm font-semibold text-white backdrop-blur transition-all hover:bg-white/20"
+                  href={WHATSAPP_CONSEILLER_URL}
+                  target="_blank"
+                  rel="noopener noreferrer"
+                  className="inline-flex items-center gap-2 rounded-full border border-white/30 bg-white/10 px-6 py-3 text-sm font-semibold text-white backdrop-blur transition-all hover:border-emerald-300/60 hover:bg-emerald-400/20"
                 >
+                  <WhatsAppIcon className="h-4 w-4" />
                   Parler à un conseiller
                 </a>
               </div>
