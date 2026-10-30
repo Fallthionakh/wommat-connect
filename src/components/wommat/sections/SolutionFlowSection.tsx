@@ -149,7 +149,9 @@ export function SolutionFlowSection() {
                   target="_top"
                   className="inline-flex items-center gap-2 rounded-full border border-white/30 bg-white/10 px-6 py-3 text-sm font-semibold text-white backdrop-blur transition-all hover:border-whatsapp/70 hover:bg-whatsapp/20"
                 >
-                  <WhatsAppIcon className="h-4 w-4 text-whatsapp" />
+                  <span className="inline-flex h-6 w-6 shrink-0 items-center justify-center rounded-full bg-background">
+                    <WhatsAppIcon className="h-4 w-4 text-whatsapp" />
+                  </span>
                   Parler à un conseiller
                 </a>
               </div>
