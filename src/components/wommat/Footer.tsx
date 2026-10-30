@@ -6,7 +6,7 @@ import { APP_STORE_URL, PLAY_STORE_URL } from "@/lib/store-links";
 export function Footer() {
   return (
     <footer className="border-t border-border bg-surface">
-      <div className="container-prose grid gap-10 py-14 md:grid-cols-4">
+      <div className="container-prose grid gap-8 py-8 md:grid-cols-4">
         <div className="md:col-span-2 space-y-4">
           <Logo />
           <p className="max-w-sm text-sm text-muted-foreground">
@@ -35,11 +35,17 @@ export function Footer() {
         <div>
           <h3 className="text-sm font-semibold text-foreground">Navigation</h3>
           <ul className="mt-4 space-y-2 text-sm text-muted-foreground">
-            <li><a href="#solution" className="hover:text-foreground">Solution</a></li>
-            <li><a href="#fonctionnalites" className="hover:text-foreground">Fonctionnalités</a></li>
-            <li><a href="#utilisateurs" className="hover:text-foreground">Utilisateurs</a></li>
-            <li><a href="#faq" className="hover:text-foreground">FAQ</a></li>
-            <li><a href="#contact" className="hover:text-foreground">Contact</a></li>
+            {[
+              { to: "/", label: "Accueil" },
+              { to: "/solution", label: "Organisations" },
+              { to: "/fonctionnalites", label: "Fonctionnalités" },
+              { to: "/utilisateurs", label: "Utilisateurs" },
+              { to: "/demonstration", label: "Démonstration" },
+              { to: "/partenaires", label: "Partenaires" },
+              { to: "/vision", label: "Notre vision" },
+              { to: "/faq", label: "FAQ" },
+              { to: "/contact", label: "Contact" },
+            ].map((link) => <li key={link.to}><Link to={link.to} className="hover:text-brand">{link.label}</Link></li>)}
           </ul>
         </div>
 

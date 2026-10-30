@@ -1,3 +1,4 @@
+import { AppLogo } from "../Logo";
 import { useEffect, useState } from "react";
 import { motion, AnimatePresence } from "motion/react";
 import {
@@ -78,6 +79,7 @@ export function SearchStructureFlow() {
           <div className="relative mx-auto w-full max-w-xs">
             <div className="relative aspect-[9/19] rounded-[2.5rem] bg-gradient-to-br from-brand-ink to-brand p-2.5 shadow-2xl shadow-brand/30">
               <div className="relative h-full w-full overflow-hidden rounded-[2rem] bg-background">
+                <div className="absolute inset-x-0 top-5 z-10 flex justify-center"><AppLogo className="h-12 w-12 rounded-full" /></div>
                 <AnimatePresence mode="wait">
                   <motion.div
                     key={i}
