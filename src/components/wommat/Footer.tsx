@@ -1,5 +1,7 @@
 import { Link } from "@tanstack/react-router";
-import { Facebook, Linkedin, Mail, MessageCircle } from "lucide-react";
+import { Facebook, Linkedin, Mail } from "lucide-react";
+import { WhatsAppIcon } from "./WhatsAppIcon";
+import { WHATSAPP_CONSEILLER_URL } from "@/lib/whatsapp";
 import { Logo } from "./Logo";
 import { APP_STORE_URL, PLAY_STORE_URL } from "@/lib/store-links";
 
@@ -15,7 +17,7 @@ export function Footer() {
           </p>
           <div className="flex gap-3">
             {[
-              { Icon: MessageCircle, href: "#", label: "WhatsApp" },
+              { Icon: WhatsAppIcon, href: WHATSAPP_CONSEILLER_URL, label: "WhatsApp" },
               { Icon: Facebook, href: "#", label: "Facebook" },
               { Icon: Linkedin, href: "#", label: "LinkedIn" },
               { Icon: Mail, href: "mailto:wommatsn@gmail.com", label: "Email" },
