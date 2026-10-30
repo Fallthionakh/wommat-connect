@@ -21,7 +21,7 @@ export function FeaturesGrid() {
   }, []);
 
   return (
-    <section id="fonctionnalites" className="relative overflow-hidden py-9 md:py-12">
+    <section id="fonctionnalites" className="relative overflow-hidden py-12 md:py-16">
       {/* ambient blobs */}
       <div className="pointer-events-none absolute inset-0 -z-10">
         <div className="absolute -top-24 left-1/4 h-72 w-72 rounded-full bg-blue-500/10 blur-3xl" />
@@ -36,7 +36,7 @@ export function FeaturesGrid() {
           subtitle="15 fonctionnalités pensées pour patients, structures, pharmacies et professionnels."
         />
 
-        <div className="grid gap-2.5 grid-cols-2 sm:grid-cols-3 md:grid-cols-4 lg:grid-cols-5">
+        <div className="mt-8 grid gap-4 grid-cols-2 sm:grid-cols-3 md:grid-cols-4 lg:grid-cols-5">
           {FEATURES.map((f, i) => {
             const g = GRADIENTS[i % GRADIENTS.length];
             const isSpot = i === spot;
@@ -48,7 +48,7 @@ export function FeaturesGrid() {
                 viewport={{ once: true, margin: "-30px" }}
                 transition={{ duration: 0.35, delay: (i % 5) * 0.04, type: "spring", stiffness: 200, damping: 22 }}
                 whileHover={{ y: -3 }}
-                className={`group surface-card relative overflow-hidden p-2.5 transition-all duration-500 ${
+                className={`group surface-card relative overflow-hidden p-4 transition-all duration-500 ${
                   isSpot ? `ring-2 ${g.ring} shadow-md ${g.glow}` : "hover:shadow-md"
                 }`}
               >
@@ -60,17 +60,17 @@ export function FeaturesGrid() {
                 />
                 <div className="pointer-events-none absolute inset-0 -translate-x-full bg-gradient-to-r from-transparent via-white/10 to-transparent transition-transform duration-700 group-hover:translate-x-full" />
 
-                <div className="relative flex items-start gap-2">
+                <div className="relative flex items-start gap-3">
                   <motion.div
-                    className={`inline-flex h-7 w-7 shrink-0 items-center justify-center rounded-md bg-gradient-to-br ${g.pill} text-white shadow ${g.glow}`}
+                    className={`inline-flex h-10 w-10 shrink-0 items-center justify-center rounded-xl bg-gradient-to-br ${g.pill} text-white shadow ${g.glow}`}
                     animate={isSpot ? { rotate: [0, -6, 6, 0], scale: [1, 1.1, 1] } : { rotate: 0, scale: 1 }}
                     transition={{ duration: 1.4, ease: "easeInOut" }}
                   >
-                    <f.icon className="h-3.5 w-3.5" />
+                    <f.icon className="h-5 w-5" />
                   </motion.div>
                   <div className="min-w-0">
-                    <h3 className="text-[11px] font-semibold leading-tight text-foreground">{f.title}</h3>
-                    <p className="mt-0.5 line-clamp-2 text-[10px] leading-snug text-muted-foreground">{f.desc}</p>
+                    <h3 className="text-sm font-semibold leading-tight text-foreground">{f.title}</h3>
+                    <p className="mt-1 text-xs leading-snug text-muted-foreground">{f.desc}</p>
                   </div>
                 </div>
               </motion.div>
