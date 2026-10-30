@@ -84,6 +84,15 @@ export function ContactSection() {
               <Send className="mr-2 h-4 w-4" />
               {submitting ? "Envoi…" : "Envoyer le message"}
             </Button>
+            <a
+              href={WHATSAPP_CONSEILLER_URL}
+              target="_blank"
+              rel="noopener noreferrer"
+              className="flex w-full items-center justify-center gap-2 rounded-full border border-emerald-500/40 bg-emerald-500/10 px-6 py-3 text-sm font-semibold text-emerald-700 transition-all hover:border-emerald-500 hover:bg-emerald-500/20 dark:text-emerald-300"
+            >
+              <WhatsAppIcon className="h-4 w-4" />
+              Ou ouvrir WhatsApp
+            </a>
           </motion.form>
 
           <div className="space-y-4">
