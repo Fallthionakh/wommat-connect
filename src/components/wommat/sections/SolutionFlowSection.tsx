@@ -146,11 +146,10 @@ export function SolutionFlowSection() {
                 </Button>
                 <a
                   href={WHATSAPP_CONSEILLER_URL}
-                  target="_blank"
-                  rel="noopener noreferrer"
-                  className="inline-flex items-center gap-2 rounded-full border border-white/30 bg-white/10 px-6 py-3 text-sm font-semibold text-white backdrop-blur transition-all hover:border-emerald-300/60 hover:bg-emerald-400/20"
+                  target="_top"
+                  className="inline-flex items-center gap-2 rounded-full border border-white/30 bg-white/10 px-6 py-3 text-sm font-semibold text-white backdrop-blur transition-all hover:border-whatsapp/70 hover:bg-whatsapp/20"
                 >
-                  <WhatsAppIcon className="h-4 w-4" />
+                  <WhatsAppIcon className="h-4 w-4 text-whatsapp" />
                   Parler à un conseiller
                 </a>
               </div>

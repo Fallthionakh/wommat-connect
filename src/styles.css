@@ -44,6 +44,9 @@
   --color-health: var(--health);
   --color-health-soft: var(--health-soft);
   --color-surface: var(--surface);
+  --color-whatsapp: var(--whatsapp);
+  --color-whatsapp-deep: var(--whatsapp-deep);
+  --color-whatsapp-soft: var(--whatsapp-soft);
 
   --color-chart-1: var(--chart-1);
   --color-chart-2: var(--chart-2);
@@ -71,6 +74,11 @@
   --health: oklch(0.72 0.17 158);           /* vert santé */
   --health-soft: oklch(0.96 0.045 158);
   --surface: oklch(0.985 0.005 247);
+
+  /* WhatsApp brand palette */
+  --whatsapp: oklch(0.761 0.201 149.7);      /* #25D366 */
+  --whatsapp-deep: oklch(0.434 0.075 182.2); /* #075E54 */
+  --whatsapp-soft: oklch(0.965 0.05 150);
 
   --background: oklch(1 0 0);
   --foreground: oklch(0.18 0.04 260);
@@ -128,6 +136,8 @@
   --border: oklch(1 0 0 / 10%);
   --input: oklch(1 0 0 / 15%);
   --ring: oklch(0.70 0.18 255);
+  --whatsapp-deep: oklch(0.82 0.15 152);
+  --whatsapp-soft: oklch(0.28 0.07 155);
 }
 
 @theme inline {
